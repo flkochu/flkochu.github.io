@@ -10,7 +10,7 @@
 | **Estado** | Funcionando · Atlas se controla desde realidad mixta (MR-ATLAS) |
 | **Año** | 2026 |
 | **Stack** | Python, OpenCV / ArUco, MQTT sobre WebSocket, HTML/JS, three.js |
-| **Documentación completa** | https://flkochu.github.io/atlas/ (con gemelo cinemático en 3D) |
+| **Documentación completa** | https://flkochu.github.io/Documentacion_Atlas/ (con gemelo cinemático en 3D) |
 
 > El código vive en el repositorio privado del equipo de becarios. Aquí documento mi parte sin publicar el código.
 

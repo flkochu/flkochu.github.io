@@ -8,17 +8,17 @@ Portafolio: https://flkochu.github.io/ · PROTÓN en 3D: https://flkochu.github.
 
 | Proyecto | Mi parte | Estado |
 |---|---|---|
-| [PROTÓN · Plague Bot VR](proton-brazo-ros2.md) | Electrónica, chasis y control del robot; brazo e integración con ROS 2 | **First Prize, Huawei ICT Competition 2025–2026** |
+| [PROTÓN · Plague Bot VR](proton-brazo-ros2.md) | Electrónica, chasis y control del robot; brazo e integración con ROS 2 | **First Prize, Huawei ICT Competition 2025–2026**; **Global Award, Intel AI Global Impact Festival 2026** |
 | [SLAM 2D con ROS 2 y micro-ROS](slam-ros2.md) | Arquitectura, nodo micro-ROS y configuración de ROS 2 | Probado en PC |
 | [Controlador de motores ESP32](controlador-motores.md) | Firmware y etapa de potencia | Probado en PC |
-| [Paper de Plague Bot VR · COMRob](paper-comrob.md) | Redacción y preparación del paper | Aceptado |
+| [Paper de Plague Bot VR · COMRob](paper-comrob.md) | Redacción y preparación del paper | Presentado |
 | [Perro robot cuadrúpedo](perro-robot.md) | Electrónica, control en ROS 2 y simulación | En desarrollo |
 
 ## Becario · Laboratorio de Robótica (Prof. Huber Girón)
 
 | Proyecto | Mi parte | Estado |
 |---|---|---|
-| [Atlas · Guiado autónomo multi-robot](atlas-agv.md) | Visión ArUco, cinemática de Atlas y control de navegación | Funcionando · [documentación con gemelo 3D](https://flkochu.github.io/atlas/) |
+| [Atlas · Guiado autónomo multi-robot](atlas-agv.md) | Visión ArUco, cinemática de Atlas y control de navegación | Funcionando · [documentación con gemelo 3D](https://flkochu.github.io/Documentacion_Atlas/) |
 | [Manipulador 3-GDL que saluda](brazo-saludo.md) | Detección de persona y mano, comunicación con el brazo | Prototipo |
 
 ## Competencias

@@ -6,142 +6,149 @@
 <title>Adán López Lozano</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Portafolio de Adán López Lozano, estudiante de Ingeniería Mecatrónica en la Ibero: robots, ROS 2, visión, diseño mecánico y papers.">
-<meta name="theme-color" content="#07050F">
+<meta name="theme-color" content="#131415">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Adán López Lozano · Robótica y Mecatrónica">
-<meta property="og:description" content="Robots, ROS 2, sistemas embebidos y diseño mecánico. First Prize en la Huawei ICT Competition 2025–2026 con PROTÓN.">
+<meta property="og:title" content="Adán López Lozano, robótica y mecatrónica">
+<meta property="og:description" content="Robots, ROS 2, sistemas embebidos y diseño mecánico. First Prize en la Huawei ICT Competition 2025–2026 y Global Award de Intel 2026 con Plague Bot VR.">
 <meta property="og:url" content="https://flkochu.github.io/">
 <meta property="og:image" content="https://flkochu.github.io/proton/poster-dark.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='7' fill='%23100B20'/%3E%3Ccircle cx='17' cy='17' r='12.5' fill='none' stroke='%232DE2F0' stroke-width='2'/%3E%3Cline x1='6' y1='17' x2='28' y2='17' stroke='%23FF3B8D' stroke-width='1.6'/%3E%3Ccircle cx='17' cy='17' r='3' fill='%23FF3B8D'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Tektur:wdth,wght@75..100,400..900&display=swap">
-<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <style>
-/* Layout: the page is still one engineering drawing sheet, now plotted in neon on night film.
-   Zone marks on the frame, projects as views in a ruled grid, every CAD layer with its own pen
-   color, and the title block in the bottom-right corner. Tektur for display and labels,
-   Archivo for reading. One dark look on purpose, so it has no light variant. */
+/* Layout: a fixed side panel (who, where to go, how to write) and the work on the right.
+   Neutral graphite; drawings in grey line. Amber marks what is live or can be acted on:
+   the camera view, the current section, the main button. PROTÓN keeps its real red. */
 :root{
   color-scheme:dark;
-  --film:#07050F;      /* film around the sheet */
-  --sheet:#100B20;     /* the sheet */
-  --sheet-2:#171030;   /* raised cells */
-  --ink:#EFE9FF;       /* text */
-  --ink-2:#A99FCC;     /* secondary text */
-  --rule:#3A2E66;      /* hairlines */
-  --rule-2:#1F1840;    /* faint rules */
-  --line:#5B4AA6;      /* structural lines: frame and section breaks */
-  --grid:rgba(91,74,166,.12);
-  /* pens, one per CAD layer */
-  --cyan:#2DE2F0; --magenta:#FF3B8D; --yellow:#F5E642; --violet:#A47BFF; --orange:#FF8C42; --mint:#3CF5B1; --sky:#5B8CFF;
-  --blue:var(--cyan);  /* name the 3D viewers read */
-  --lc:var(--cyan);    /* pen of the current view */
-  --wash:rgba(45,226,240,.06);
-  --ok:var(--mint); --wip:var(--yellow);
-  --f:"Archivo","Arial Narrow","Helvetica Neue",Arial,sans-serif;
-  --f-d:"Tektur","Archivo","Arial Narrow",Arial,sans-serif;
-  --s-1:.8125rem; --s0:1rem; --s1:1.25rem; --s2:1.6rem; --s3:clamp(2rem,4.5vw,3.6rem);
+  --sheet:#1B1D1F;     /* page */
+  --side:#131415;      /* side panel */
+  --sheet-2:#232628;   /* raised cells */
+  --ink:#ECEDEC; --ink-2:#A9AEB0;
+  --rule:#3A3F42; --rule-2:#2B2F31; --line:#5C6266;
+  --live:#E8B23A;      /* active, current, main action */
+  --warn:#F0857A;      /* a joint at its limit */
+  --pen:#C3C8CA;       /* line of the drawings */
+  --blue:var(--live);  /* name the 3D viewer reads */
+  --lc:var(--pen);     /* pen of the current drawing */
+  --red:#CF3B36; --red-2:#7A1D1B; --alu:#AEB4B8; --rubber:#0F1011; --leaf:#7C9B6C; --leaf-2:#56714F;
+  --ok:#8DB87C; --wip:var(--live);
+  --f:"Barlow","Segoe UI","Helvetica Neue",Arial,sans-serif; --f-d:var(--f);
+  --s-1:.875rem; --s0:1rem; --s1:1.3rem;
 }
 
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:76px}
-body{margin:0;background-color:var(--film);background-image:radial-gradient(900px 520px at 0% 0%,rgba(255,59,141,.10),transparent 70%),radial-gradient(900px 620px at 100% 100%,rgba(45,226,240,.08),transparent 70%);
-  color:var(--ink);font-family:var(--f);font-size:var(--s0);line-height:1.55;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px}
-::selection{background:var(--magenta);color:var(--sheet)}
-a{color:inherit;text-decoration-color:var(--cyan);text-decoration-thickness:1px;text-underline-offset:3px}
-a:hover{color:var(--cyan)}
-:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:12px}
+body{margin:0;background:var(--sheet);color:var(--ink);font-family:var(--f);font-size:1.0625rem;line-height:1.5}
+::selection{background:var(--live);color:var(--sheet)}
+a{color:inherit;text-decoration-color:var(--live);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--live)}
+:focus-visible{outline:2px solid var(--live);outline-offset:3px}
 h1,h2,h3{margin:0;text-wrap:balance}
 p{margin:0}
 button{font:inherit;color:inherit}
 
-/* ---------- sheet and frame ---------- */
-.sheet{max-width:1240px;margin:0 auto;background-color:var(--sheet);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;
-  border:1px solid var(--rule);padding:18px;position:relative;box-shadow:0 40px 90px -50px rgba(255,59,141,.45)}
-.zones{position:absolute;left:18px;right:18px;top:0;height:18px;display:flex;font-family:var(--f-d);font-size:.66rem;color:var(--ink-2)}
-.zones span{flex:1;text-align:center;line-height:18px;border-left:1px solid var(--rule)}
-.zones span:first-child{border-left:0}
-.zones-side{position:absolute;top:18px;bottom:18px;left:0;width:18px;display:flex;flex-direction:column;font-family:var(--f-d);font-size:.66rem;color:var(--ink-2)}
-.zones-side span{flex:1;display:grid;place-items:center;border-top:1px solid var(--rule)}
-.zones-side span:first-child{border-top:0}
-.frame{border:1px solid var(--line);min-width:0}
-.pad{padding-inline:clamp(16px,3.4vw,44px)}
-
-/* ---------- header ---------- */
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:12px;border-bottom:1px solid var(--line);
-  position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--sheet) 84%,transparent);-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%)}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--f-d);font-weight:600;letter-spacing:.01em}
-.brand svg{width:34px;height:34px;flex:none;filter:drop-shadow(0 0 6px rgba(45,226,240,.45))}
-.brand small{display:block;font-family:var(--f);font-weight:400;font-size:.72rem;color:var(--ink-2);letter-spacing:.02em;line-height:1.2}
-.brand span{line-height:1.15}
-.nav{display:flex;align-items:center;gap:clamp(12px,2.4vw,28px);flex-wrap:wrap}
-.nav a{position:relative;text-decoration:none;font-family:var(--f-d);font-weight:500;font-size:.9375rem;color:var(--ink-2);transition:color .2s}
-.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--magenta));transform:scaleX(0);transform-origin:left;transition:transform .3s ease;box-shadow:0 0 10px rgba(45,226,240,.6)}
-.nav a:hover,.nav a.on{color:var(--ink)}
-.nav a:hover::after,.nav a.on::after{transform:scaleX(1)}
-.lang{display:inline-flex;border:1px solid var(--rule)}
-.lang button{border:0;background:transparent;padding:3px 10px;font-family:var(--f-d);font-weight:600;cursor:pointer;font-size:var(--s-1);color:var(--ink-2)}
-.lang button[aria-pressed="true"]{background:var(--cyan);color:var(--sheet);box-shadow:0 0 14px -2px rgba(45,226,240,.7)}
+/* ---------- side panel ---------- */
+.shell{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
+.side{position:sticky;top:0;height:100dvh;overflow:auto;background:var(--side);padding:40px 34px 32px;display:flex;flex-direction:column}
+.brand{text-decoration:none;font-size:2.35rem;font-weight:600;line-height:1.02;letter-spacing:-.01em}
+.brand:hover{color:inherit}
+.side .sub{margin-top:16px;color:var(--ink-2)}
+.nav{display:grid;gap:4px;margin-top:30px;justify-items:start}
+.nav a{padding:7px 0;text-decoration:none;font-size:1.15rem;font-weight:500;color:var(--ink-2)}
+.nav a:hover{color:var(--ink)}
+.nav a.on{color:var(--ink);box-shadow:inset 0 -2px var(--live)}
+.lang{display:inline-flex;gap:4px;margin-top:14px}
+.lang button{border:0;background:transparent;min-width:44px;min-height:36px;cursor:pointer;font-weight:500;color:var(--ink-2)}
+.lang button[aria-pressed="true"]{background:var(--sheet-2);color:var(--ink)}
+.reach{margin-top:auto;padding-top:28px;display:grid;gap:10px;justify-items:start}
+.reach a:not(.btn){text-underline-offset:4px;text-decoration-color:var(--line)}
+main{min-width:0;max-width:1180px}
+.pad{padding-inline:clamp(18px,4vw,52px)}
 
 /* ---------- hero ---------- */
-.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding-block:clamp(32px,5.5vw,72px) clamp(28px,4.5vw,56px);border-bottom:1px solid var(--line);
-  background:radial-gradient(600px 340px at 78% 42%,rgba(164,123,255,.10),transparent 70%),radial-gradient(520px 300px at 8% 18%,rgba(255,59,141,.07),transparent 70%)}
-.eyebrow{display:inline-flex;align-items:center;gap:9px;margin-bottom:22px;padding:5px 12px 5px 10px;border:1px solid color-mix(in srgb,var(--mint) 35%,var(--rule));background:color-mix(in srgb,var(--mint) 7%,transparent);
-  font-family:var(--f-d);font-size:.78rem;font-weight:500;letter-spacing:.03em;color:var(--ink)}
-.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(60,245,177,.6);flex:none}
-.hero h1{font-family:var(--f-d);font-size:var(--s3);font-weight:640;line-height:1.04;letter-spacing:-.012em;max-width:16ch;text-shadow:0 0 34px rgba(164,123,255,.28)}
-.hero h1 em{font-style:normal;color:var(--cyan);background:linear-gradient(95deg,var(--cyan) 0%,var(--violet) 55%,var(--magenta) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}
-.hero .lead{margin-top:22px;max-width:54ch;color:var(--ink-2);font-size:1.0625rem}
-.hero .lead b{color:var(--ink);font-weight:600}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:clamp(28px,4vw,40px) 0 0;border-top:1px solid var(--rule)}
-.stats div{padding:14px 14px 0 14px;border-left:1px solid var(--rule);min-width:0}
-.stats div:first-child{border-left:0;padding-left:0}
-.stats dt{font-family:var(--f-d);font-weight:650;font-size:clamp(1.05rem,1.7vw,1.3rem);line-height:1.15;color:var(--sc,var(--cyan));text-shadow:0 0 16px color-mix(in srgb,var(--sc,var(--cyan)) 45%,transparent);white-space:nowrap}
-.stats dd{margin:4px 0 0;font-size:.78rem;line-height:1.35;color:var(--ink-2)}
-.btn{--bc:var(--cyan);position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:8px;padding:9px 18px 9px 16px;text-decoration:none;
-  font-family:var(--f-d);font-weight:600;letter-spacing:.01em;color:var(--ink);background:var(--bc);
-  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
-.btn::before{content:"";position:absolute;inset:1px;z-index:-1;background:var(--sheet);clip-path:polygon(0 0,calc(100% - 9.6px) 0,100% 9.6px,100% 100%,9.6px 100%,0 calc(100% - 9.6px))}
-.btn:hover{--bc:var(--magenta);color:var(--magenta)}
-.btn.primary{--bc:var(--magenta);color:var(--sheet)}
-.btn.primary::before{display:none}
-.btn.primary:hover{--bc:var(--cyan);color:var(--sheet)}
-.btn:focus-visible{outline:0;--bc:var(--yellow);text-decoration:underline;text-underline-offset:4px}
-.hero-fig{min-width:0;position:relative}
-.hero-fig::before{content:"";position:absolute;inset:8% 6% 4%;background:radial-gradient(closest-side,rgba(45,226,240,.10),transparent);pointer-events:none}
-.hero-fig svg{position:relative;width:100%;height:auto;display:block;filter:drop-shadow(0 0 7px rgba(45,226,240,.32))}
-.hero-fig .scan{fill:url(#scan-g);pointer-events:none}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(24px,3vw,40px);align-items:start;padding-block:40px 56px}
+.hero h1{font-size:clamp(2.3rem,3.9vw,3.3rem);font-weight:600;line-height:1.03;letter-spacing:-.018em;max-width:15ch}
+.hero .lead{margin-top:18px;max-width:46ch;color:var(--ink-2)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);text-decoration:none;font-weight:600;transition:transform .14s cubic-bezier(.23,1,.32,1)}
+.btn:hover{border-color:var(--live);color:var(--live)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--live);border-color:var(--live);color:var(--side)}
+.btn.primary:hover{background:#F3C55D;border-color:#F3C55D;color:var(--side)}
+.awards{margin:26px 0 0;border-bottom:1px solid var(--rule)}
+.awards div{padding:11px 0;border-top:1px solid var(--rule)}
+.awards dt{font-size:1.2rem;font-weight:600;line-height:1.25}
+.awards dd{margin:1px 0 0;color:var(--ink-2)}
+.awards a{text-decoration-color:var(--line)}
+
+/* ---------- PROTÓN in profile: the arm follows the pointer (inverse kinematics in the script) ---------- */
+.arm{margin:0;min-width:0}
+.arm svg{display:block;width:100%;height:auto;max-height:clamp(360px,56vh,540px);touch-action:pan-y}
+.arm .grip{touch-action:none;cursor:grab;fill:transparent}
+.arm.drag .grip,.arm.drag svg{cursor:grabbing}
+.arm .red{fill:var(--red);stroke:var(--red-2);stroke-width:2;stroke-linejoin:round}
+.arm .alu{fill:none;stroke:var(--alu);stroke-width:14}
+.arm .acr{fill:rgba(255,255,255,.05)}
+.arm .in{fill:var(--rule)}
+.arm .tire{fill:var(--rubber);stroke:var(--rule);stroke-width:2}
+.arm .hub{fill:var(--line)}
+.arm .gnd{stroke:var(--line);stroke-width:2}
+.arm .stem{fill:none;stroke:var(--leaf-2);stroke-linecap:round}
+.arm .lf{fill:var(--leaf-2)}
+.arm .lf.t{fill:var(--leaf)}
+.arm .face{fill:none;stroke:transparent;stroke-width:7;stroke-linecap:round}
+.arm .fov{fill:var(--live);opacity:.1}
+.arm .ray{stroke:var(--live);stroke-width:2;fill:none;opacity:.55}
+.arm .lens{fill:var(--live)}
+.arm .leaf.on .face.o{stroke:var(--live)}
+.arm .leaf.on.under .face.o{stroke:transparent}
+.arm .leaf.on.under .face.u{stroke:var(--live)}
+.arm[data-see="under"] .fov,.arm[data-see="top"] .fov{opacity:.2}
+#arm-tags circle{fill:var(--sheet);stroke:var(--red-2);stroke-width:2}
+#arm-tags text{font-family:var(--f-d);font-weight:600;font-size:19px;fill:var(--ink)}
+.pend{overflow:hidden;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--rule);background:var(--sheet-2);margin-top:10px}
+.pend > div{padding:8px 12px 10px;border-left:1px solid var(--rule);min-width:0}
+.pend > div:first-child{border-left:0}
+.pend > div:last-child{grid-column:1 / -1;border-left:0;border-top:1px solid var(--rule);display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.pend .h{display:flex;justify-content:space-between;gap:6px;font-size:.8125rem;color:var(--ink-2)}
+.pend b{font-family:var(--f-d);font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.pend .trk{position:relative;height:4px;margin-top:9px;background:var(--rule)}
+.pend .trk::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--ink-2)}
+.pend .trk i{position:absolute;inset:-3px 0;transform:translateX(50%)}
+.pend .trk i::after{content:"";position:absolute;left:-2px;top:0;bottom:0;width:4px;background:var(--ink)}
+.pend .lim b{color:var(--warn)}
+.pend .lim .trk i::after{background:var(--warn)}
+.pend .see{font-family:var(--f-d);font-weight:600;font-size:.9375rem;line-height:1.25}
+.arm[data-see="under"] .see,.arm[data-see="top"] .see{color:var(--live)}
+.pend .dst{min-height:1.3em;font-size:.8125rem;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.poses{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.poses button{min-height:44px;padding:0 14px;border:1px solid var(--rule);background:transparent;cursor:pointer;font-family:var(--f-d);font-weight:500;font-size:.875rem;transition:transform .14s cubic-bezier(.23,1,.32,1)}
+.poses button:hover{border-color:var(--live);color:var(--live)}
+.poses button:active{transform:scale(.97)}
+.poses .to3d{border-color:var(--line)}
+.arm figcaption{margin-top:10px;font-size:.8125rem;color:var(--ink-2);max-width:70ch}
 
 /* ---------- section heads ---------- */
-.frame{counter-reset:sec}
-.sec{padding-block:clamp(36px,5.5vw,72px);counter-increment:sec}
-.sec + .sec{border-top:1px solid var(--line)}
-.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(22px,3vw,32px)}
-.sec-head h2{font-family:var(--f-d);font-size:clamp(1.6rem,3.2vw,2.3rem);font-weight:650;letter-spacing:-.005em;line-height:1.1}
-.sec-head h2::before{content:counter(sec,decimal-leading-zero);display:block;width:fit-content;margin-bottom:10px;padding-right:46px;font-size:.75rem;font-weight:600;letter-spacing:.22em;color:var(--cyan);text-shadow:0 0 12px rgba(45,226,240,.6);background:linear-gradient(90deg,var(--cyan),transparent) no-repeat right center/34px 1px}
-.sec-head h2::after{content:"";display:block;width:56px;height:2px;margin-top:14px;background:linear-gradient(90deg,var(--cyan),var(--magenta));box-shadow:0 0 12px rgba(45,226,240,.55)}
-.sec-head p{color:var(--ink-2);max-width:60ch;margin-top:14px}
+.sec{padding-block:clamp(36px,5vw,64px)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(22px,3vw,34px)}
+.sec-head h2{font-family:var(--f-d);font-size:clamp(1.9rem,3.4vw,2.7rem);font-weight:600;letter-spacing:-.015em;line-height:1.05}
+.sec-head p{color:var(--ink-2);max-width:60ch;margin-top:12px}
 
 /* ---------- layers (filters) ---------- */
 .layers{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
-.layer{--c:var(--ink);display:inline-flex;align-items:center;gap:8px;padding:6px 7px 6px 10px;border:1px solid var(--rule);background:color-mix(in srgb,var(--sheet) 70%,transparent);cursor:pointer;font-family:var(--f-d);font-size:var(--s-1);font-weight:500;white-space:nowrap;transition:border-color .2s,background-color .2s,box-shadow .2s}
-.layer svg{width:22px;height:8px;flex:none;overflow:visible;color:var(--c)}
-.layer .n{min-width:22px;padding:0 5px;text-align:center;font-size:.7rem;line-height:18px;color:var(--ink-2);background:var(--rule-2);font-variant-numeric:tabular-nums;font-weight:500}
-.layer[aria-pressed="true"]{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);box-shadow:0 0 18px -6px var(--c)}
+.layer{--c:var(--ink);display:inline-flex;align-items:center;gap:7px;padding:6px 6px 6px 8px;border:1px solid var(--rule);background:color-mix(in srgb,var(--sheet) 70%,transparent);cursor:pointer;font-family:var(--f-d);font-size:var(--s-1);font-weight:500;white-space:nowrap;transition:border-color .2s,background-color .2s}
+.layer svg{width:18px;height:8px;flex:none;overflow:visible;color:var(--c)}
+.layer .n{min-width:22px;padding:0 5px;text-align:center;font-size:.75rem;line-height:18px;color:var(--ink-2);background:var(--rule-2);font-variant-numeric:tabular-nums;font-weight:500}
+.layer[aria-pressed="true"]{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
 .layer[aria-pressed="true"] .n{background:var(--c);color:var(--sheet)}
 .layer:hover{border-color:var(--c)}
 .lt{stroke:currentColor;fill:none;stroke-width:1.8}
 
 /* ---------- PROTÓN featured ---------- */
-.stamp{display:inline-flex;flex-direction:column;align-items:center;gap:1px;padding:7px 14px 8px;border:2px solid var(--magenta);outline:1px solid var(--magenta);outline-offset:3px;color:var(--magenta);transform:rotate(-2.5deg);text-align:center;line-height:1.15;margin:6px 6px 0 0;
-  text-shadow:0 0 10px rgba(255,59,141,.6);box-shadow:0 0 22px -6px rgba(255,59,141,.6),inset 0 0 14px -6px rgba(255,59,141,.5)}
-.stamp b{font-family:var(--f-d);font-size:1.05rem;font-weight:800;letter-spacing:.06em}
-.stamp span{font-family:var(--f-d);font-size:.72rem;font-weight:500}
 .sim-mount{min-height:380px}
 .sim-poster{position:relative;border:1px solid var(--rule);height:clamp(380px,52vw,620px);overflow:hidden;background:var(--sheet)}
 .sim-poster img{width:100%;height:100%;object-fit:cover;display:block}
@@ -153,62 +160,46 @@ button{font:inherit;color:inherit}
 .proton-txt{display:grid;gap:12px;max-width:62ch;min-width:0}
 .proton-txt h3{font-family:var(--f-d);font-size:var(--s1);font-weight:700}
 .proton-txt ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
-.proton-txt li::marker{color:var(--magenta)}
+.proton-txt li::marker{color:var(--live)}
 
 /* ---------- project grid ---------- */
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:dense;gap:1px;background:var(--rule);border:1px solid var(--rule)}
-.cell{background:var(--sheet);min-width:0;display:flex}
-.cell.feat{grid-column:span 2}
-.grid.filtered .cell.feat{grid-column:auto}
-.card{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;gap:10px;width:100%;padding:18px 20px 20px;cursor:pointer}
-.card::before,.card::after{content:"";position:absolute;width:12px;height:12px;opacity:.55;pointer-events:none}
-.card::before{left:7px;top:7px;border-left:2px solid var(--lc);border-top:2px solid var(--lc)}
-.card::after{right:7px;bottom:7px;border-right:2px solid var(--lc);border-bottom:2px solid var(--lc)}
-.card{transition:background-color .3s,box-shadow .3s}
-.card:hover{background:color-mix(in srgb,var(--lc) 6%,var(--sheet));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--lc) 65%,transparent),inset 0 0 60px -30px var(--lc)}
-.card:hover::before,.card:hover::after{opacity:1}
-.card:focus-visible{outline:2px solid var(--lc);outline-offset:-4px}
-.card .fig{border-bottom:1px solid var(--rule-2);padding-bottom:8px;margin-bottom:2px;background:radial-gradient(closest-side,color-mix(in srgb,var(--lc) 9%,transparent),transparent)}
-.card .fig svg{width:100%;height:auto;display:block;aspect-ratio:400/260;max-height:230px;filter:drop-shadow(0 0 3px color-mix(in srgb,var(--lc) 45%,transparent));transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .3s}
-.card:hover .fig svg{transform:scale(1.035);filter:drop-shadow(0 0 6px color-mix(in srgb,var(--lc) 70%,transparent))}
-.card .go{margin-left:auto;color:var(--ink-2);white-space:nowrap;transition:color .2s,transform .2s}
-.card:hover .go,.card:focus-visible .go{color:var(--lc);transform:translateX(3px)}
-.cell.feat .card .fig svg{max-height:300px}
-.meta{display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:var(--f-d);font-size:.75rem;color:var(--ink-2)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 36px}
+.cell{min-width:0;display:flex}
+.card{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;width:100%;padding-top:14px;border-top:2px solid var(--line);cursor:pointer}
+.card:hover,.card:focus-visible{--lc:var(--live);border-color:var(--live)}
+.card:focus-visible{outline:2px solid var(--live);outline-offset:6px}
+.card .fig{padding:4px 0 10px}
+.card .fig svg{width:100%;height:auto;display:block;aspect-ratio:400/260;max-height:230px}
+.card .go{margin-left:auto;color:var(--ink);white-space:nowrap;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.card:hover .go,.card:focus-visible .go{color:var(--live)}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:var(--s-1);color:var(--ink-2)}
 .pid{font-variant-numeric:tabular-nums;font-weight:600;color:var(--lc);letter-spacing:.04em}
 .status{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .status svg{width:11px;height:11px;flex:none}
-.card h3{font-family:var(--f-d);font-size:var(--s1);font-weight:650;line-height:1.2}
-.cell.feat .card h3{font-size:1.45rem}
+.card h3{font-size:1.45rem;font-weight:600;line-height:1.15;letter-spacing:-.005em}
 .card .sum{color:var(--ink-2);max-width:62ch}
 .card .mine{font-size:var(--s-1)}
 .card .mine b{font-weight:650}
-.tags{display:flex;flex-wrap:wrap;gap:4px 10px;font-family:var(--f-d);font-size:.72rem;margin-top:auto;padding-top:4px}
+.tags{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:var(--s-1);color:var(--ink-2);margin-top:auto;padding-top:6px}
 .tags i{font-style:normal;color:var(--rule)}
 
 /* ---------- about ---------- */
-.about{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) minmax(0,300px);gap:clamp(20px,3.5vw,44px);align-items:start}
-.portrait{border:1px solid var(--rule);padding:8px;background:var(--sheet-2)}
-.portrait .ph{aspect-ratio:3/4;max-width:100%;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 45%,rgba(45,226,240,.14),transparent 62%),linear-gradient(var(--grid) 1px,transparent 1px) 0 0/12px 12px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/12px 12px,var(--sheet)}
-.portrait svg{filter:drop-shadow(0 0 10px rgba(45,226,240,.45))}
-.portrait img{width:100%;height:100%;object-fit:cover;display:block}
-.portrait svg{width:70%;height:auto}
-.portrait figcaption{font-size:.75rem;color:var(--ink-2);padding-top:6px}
+.about{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,52px);align-items:start}
+.portrait{margin:0;max-width:260px}
+.portrait[hidden]{display:none}
+.portrait img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.portrait figcaption{font-size:var(--s-1);color:var(--ink-2);padding-top:6px}
 .prose{display:grid;gap:14px;max-width:60ch}
 .prose p:first-child{font-size:1.125rem}
 .tools{border-top:1px solid var(--line);font-size:var(--s-1)}
 .tools h3{font-family:var(--f-d);font-size:var(--s0);font-weight:700;padding-block:10px 4px}
 .tools dl{margin:0;border-top:1px solid var(--rule)}
-.tools dt{display:flex;align-items:center;gap:8px;margin:0;padding:10px 0 6px;font-family:var(--f-d);font-weight:600;color:var(--tc)}
-.tools dt::before{content:"";width:14px;height:2px;background:var(--tc);box-shadow:0 0 8px var(--tc)}
-.tools dd{display:flex;flex-wrap:wrap;gap:5px;margin:0;padding:0 0 11px;border-bottom:1px solid var(--rule)}
-.tools dd span{padding:2px 8px;border:1px solid color-mix(in srgb,var(--tc) 30%,var(--rule));background:color-mix(in srgb,var(--tc) 6%,transparent);font-size:.75rem;line-height:1.5;color:var(--ink)}
-.tools dt:nth-of-type(1),.tools dd:nth-of-type(1){--tc:var(--violet)}.tools dt:nth-of-type(2),.tools dd:nth-of-type(2){--tc:var(--orange)}.tools dt:nth-of-type(3),.tools dd:nth-of-type(3){--tc:var(--cyan)}.tools dt:nth-of-type(4),.tools dd:nth-of-type(4){--tc:var(--mint)}.tools dt:nth-of-type(5),.tools dd:nth-of-type(5){--tc:var(--yellow)}
+.tools dt{padding-top:10px;font-family:var(--f-d);font-weight:600}
+.tools dd{margin:0;padding:2px 0 10px;border-bottom:1px solid var(--rule);color:var(--ink-2);font-size:.875rem;line-height:1.5}
 
 /* ---------- contact ---------- */
 .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:start}
-.contact .big{font-family:var(--f-d);font-size:clamp(1.3rem,2.5vw,1.8rem);font-weight:600;line-height:1.25;max-width:26ch}
-.contact .big em{font-style:normal;background:linear-gradient(95deg,var(--cyan),var(--violet) 55%,var(--magenta));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.contact .big{font-family:var(--f-d);font-size:clamp(1.4rem,2.8vw,2.1rem);font-weight:600;line-height:1.18;letter-spacing:-.01em;max-width:24ch}
 .rows{border-top:1px solid var(--line)}
 .row{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule)}
 .row .k{font-family:var(--f-d);font-size:var(--s-1);color:var(--ink-2)}
@@ -216,26 +207,12 @@ button{font:inherit;color:inherit}
 .row .v a{text-decoration:none}
 .row .v a:hover{text-decoration:underline}
 .row .k{display:flex;align-items:center;gap:8px}
-.row .k svg{width:16px;height:16px;flex:none;color:var(--cyan)}
+.row .k svg{width:16px;height:16px;flex:none}
 .copy{border:1px solid var(--rule);background:transparent;padding:3px 10px;font-family:var(--f-d);font-size:var(--s-1);cursor:pointer}
-.copy:hover{border-color:var(--cyan);color:var(--cyan)}
+.copy:hover{border-color:var(--live);color:var(--live)}
 
-/* ---------- title block ---------- */
-.foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);border-top:1px solid var(--line)}
-.revs{padding:12px clamp(16px,3.4vw,44px) 12px;font-size:.75rem;color:var(--ink-2);align-self:end;overflow-x:auto}
-.revs table{border-collapse:collapse;min-width:0}
-.revs th,.revs td{text-align:left;padding:3px 14px 3px 0;border-bottom:1px solid var(--rule);font-weight:400}
-.revs th{color:var(--ink);font-family:var(--f-d);font-weight:600}
-.revs td:first-child{font-family:var(--f-d);color:var(--magenta)}
-.revs td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums}
-.tb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);border-left:1px solid var(--line)}
-.tb div{padding:6px 10px 7px;background:var(--sheet-2);min-width:0}
-.tb .wide{grid-column:span 4}
-.tb .half{grid-column:span 2}
-.tb small{display:block;font-size:.6875rem;color:var(--ink-2);line-height:1.3}
-.tb b{display:block;font-family:var(--f-d);font-weight:600;font-size:.875rem;line-height:1.3;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
-.tb .name b{font-size:1.15rem;font-weight:800;color:var(--ink)}
-.tb .rev b{color:var(--magenta)}
+/* ---------- foot ---------- */
+.foot{padding-block:22px 34px;border-top:1px solid var(--rule);color:var(--ink-2);font-size:var(--s-1);display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between}
 
 /* ---------- drawings: each view is plotted with its layer's pen (--lc) ---------- */
 .dw .k{fill:none;stroke:var(--lc);stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
@@ -253,44 +230,17 @@ button{font:inherit;color:inherit}
 .dw .lo{stroke:var(--lc);stroke-linecap:round;vector-effect:non-scaling-stroke;fill:none}
 .dw .li{stroke:var(--sheet);stroke-linecap:round;vector-effect:non-scaling-stroke;fill:none}
 .dw .jt{fill:var(--sheet);stroke:var(--lc);stroke-width:1.5;vector-effect:non-scaling-stroke}
-.dw .bln{fill:var(--sheet);stroke:var(--yellow);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.dw .bln{fill:var(--sheet);stroke:var(--pen);stroke-width:1.2;vector-effect:non-scaling-stroke}
 .dw text{font-family:var(--f);font-size:11px;fill:var(--ink-2);font-stretch:85%}
 .dw .lbl{fill:var(--lc);font-size:12px;font-weight:600}
 .dw .cap{fill:var(--ink);font-family:var(--f-d);font-size:13px;font-weight:650;font-stretch:100%}
-.dw .tiny{font-size:9px}
+.dw .tiny{font-size:11px}
+.dw use.k{stroke-width:3.6px}
 .dw .stamp{fill:var(--lc);font-family:var(--f-d);font-size:13px;font-weight:800;font-stretch:100%;letter-spacing:.06em}
 .dw .bal{font-size:10.5px;font-weight:650;fill:var(--ink)}
 .hp{stroke:var(--rule);stroke-width:1}
-/* hero: the full spectrum, one pen per part */
-.hero-fig .dw .k{stroke:var(--violet)}
-.hero-fig .dw .lo{stroke:var(--cyan)}
-.hero-fig .dw .jt{stroke:var(--magenta)}
-.hero-fig .dw .f{fill:var(--magenta)}
-.hero-fig .dw .d{stroke:var(--yellow)}
-.hero-fig .dw .lbl,.hero-fig .dw .bal{fill:var(--yellow)}
-
-/* hero: one orchestrated build-up of the drawing */
-@media screen and (prefers-reduced-motion:no-preference){
-  .build > g{animation:appear .5s ease-out backwards}
-  .build > g:nth-child(2){animation-delay:.15s}
-  .build > g:nth-child(3){animation-delay:.35s}
-  .build > g:nth-child(4){animation-delay:.6s}
-  .build > g:nth-child(5){animation-delay:.85s}
-  @keyframes appear{from{opacity:0;transform:translateY(4px)}}
-  .hero-fig .dw .dash{animation:march 1.4s linear infinite}
-  .hero-fig .scan{animation:scan 6s cubic-bezier(.45,0,.55,1) 1.2s infinite both}
-  .eyebrow .dot{animation:ping 2.2s ease-out infinite}
-  @keyframes march{to{stroke-dashoffset:-18}}
-  @keyframes scan{0%{transform:translateY(0);opacity:0}8%{opacity:1}92%{opacity:1}100%{transform:translateY(420px);opacity:0}}
-  @keyframes ping{0%{box-shadow:0 0 0 0 rgba(60,245,177,.55)}70%,100%{box-shadow:0 0 0 9px rgba(60,245,177,0)}}
-  /* sections slide in once as they reach the viewport */
-  .js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-  .js .rv.in{opacity:1;transform:none}
-}
-
 /* ---------- detail dialog ---------- */
-dialog{border:1px solid var(--lc);background:var(--sheet);color:var(--ink);padding:0;width:min(1040px,calc(100vw - 24px));max-height:calc(100dvh - 24px);
-  box-shadow:0 0 70px -18px color-mix(in srgb,var(--lc) 70%,transparent)}
+dialog{border:1px solid var(--lc);background:var(--sheet);color:var(--ink);padding:0;width:min(1040px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
 dialog::backdrop{background:rgba(4,2,10,.72)}
 .dlg{display:flex;flex-direction:column;max-height:calc(100dvh - 28px)}
 .dlg-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:14px 18px;border-bottom:1px solid var(--rule)}
@@ -300,12 +250,12 @@ dialog::backdrop{background:rgba(4,2,10,.72)}
 .x:hover{border-color:var(--lc);color:var(--lc)}
 .dlg-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);overflow:auto;min-height:0}
 .dlg-fig{border-right:1px solid var(--rule);padding:18px;display:flex;flex-direction:column;gap:14px}
-#dlg-draw svg{width:100%;height:auto;display:block;filter:drop-shadow(0 0 3px color-mix(in srgb,var(--lc) 45%,transparent))}
+#dlg-draw svg{width:100%;height:auto;display:block}
 .dlg-media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .dlg-media video,.dlg-media img{display:block;width:100%;height:auto;aspect-ratio:432/668;object-fit:cover;border:1px solid var(--rule);background:var(--rule-2)}
 .dlg-media.land video,.dlg-media.land img{aspect-ratio:4/3}
 .dlg-media a{display:block;position:relative;text-decoration:none}
-.dlg-media a span{position:absolute;left:6px;bottom:6px;padding:2px 7px;background:var(--magenta);color:var(--sheet);font-family:var(--f-d);font-size:.72rem;font-weight:600}
+.dlg-media a span{position:absolute;left:6px;bottom:6px;padding:2px 7px;background:var(--live);color:var(--sheet);font-family:var(--f-d);font-size:.75rem;font-weight:600}
 .dlg-media a:hover img{border-color:var(--lc)}
 .dlg-fig .facts{display:grid;grid-template-columns:auto minmax(0,1fr);font-size:var(--s-1);border-top:1px solid var(--line)}
 .dlg-fig .facts dt,.dlg-fig .facts dd{margin:0;padding:6px 0;border-bottom:1px solid var(--rule)}
@@ -316,7 +266,7 @@ dialog::backdrop{background:rgba(4,2,10,.72)}
 .dlg-txt ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
 .dlg-txt li::marker{color:var(--lc)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips span{border:1px solid var(--rule);padding:2px 8px;font-family:var(--f-d);font-size:.72rem}
+.chips span{border:1px solid var(--rule);padding:2px 8px;font-family:var(--f-d);font-size:.75rem}
 .dlg-links{display:flex;flex-wrap:wrap;gap:10px}
 .dlg-foot{display:flex;justify-content:space-between;gap:10px;padding:10px 18px;border-top:1px solid var(--rule)}
 .nb{border:1px solid var(--rule);background:transparent;padding:6px 12px;cursor:pointer;font-family:var(--f-d);font-size:var(--s-1);max-width:48%;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -324,52 +274,32 @@ dialog::backdrop{background:rgba(4,2,10,.72)}
 .nb:hover{border-color:var(--lc);color:var(--lc)}
 
 /* ---------- responsive ---------- */
-@media (max-width:980px){
-  .about{grid-template-columns:minmax(0,200px) minmax(0,1fr)}
-  .about .tools{grid-column:1 / -1}
-  .foot{grid-template-columns:minmax(0,1fr)}
-  .tb{border-left:0;border-top:1px solid var(--line)}
-  .revs{order:2}
+@media (max-width:1100px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .side{position:static;height:auto;padding:22px clamp(18px,4vw,52px) 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:center}
+  .brand{font-size:1.6rem}
+  .side .sub{grid-column:1;margin:0}
+  .nav{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:8px}
+  .lang{grid-column:2;grid-row:1 / 3;margin:0}
+  .reach{display:none}
+  .hero{padding-block:32px 44px}
 }
-@media (max-width:900px){
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:760px){
+  .hero,.grid,.about,.contact{grid-template-columns:minmax(0,1fr)}
   .proton-row{grid-template-columns:repeat(2,minmax(0,1fr))}
   .proton-txt{grid-column:1 / -1}
-  .hero{grid-template-columns:minmax(0,1fr)}
-  .hero-fig{max-width:560px}
-  .contact{grid-template-columns:minmax(0,1fr)}
-}
-@media (max-width:720px){
+  #arm-tags circle{r:23px}
+  #arm-tags text{font-size:24px}
   .dlg-body{grid-template-columns:minmax(0,1fr)}
   .dlg-fig{border-right:0;border-bottom:1px solid var(--rule)}
 }
-@media (max-width:760px){
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .stats div:nth-child(3){border-left:0;padding-left:0}
-  .stats div:nth-child(n+3){border-top:1px solid var(--rule);margin-top:14px}
-}
-@media (max-width:660px){
-  html{scroll-padding-top:0}
-  .top{position:relative}
-}
 @media (max-width:600px){
-  body{padding-block:12px 24px}
-  .sheet{padding:0;border:0}
-  .zones,.zones-side{display:none}
-  .brand small{display:none}
-  .layers{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:-6px -16px 14px;padding:6px 16px}
+  .layers{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:-6px -18px 14px;padding:6px 18px}
   .layers::-webkit-scrollbar{display:none}
-  .hero h1{font-size:clamp(2rem,9vw,2.6rem)}
-  .grid{grid-template-columns:minmax(0,1fr)}
-  .cell.feat{grid-column:auto}
-  .about{grid-template-columns:minmax(0,1fr)}
-  .portrait{max-width:220px}
   .row{grid-template-columns:minmax(0,1fr) auto}
   .row .k{grid-column:1 / -1}
-  .tb{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .tb .wide{grid-column:span 2}
-  .tb .half{grid-column:span 2}
 }
+@media print{.side{position:static;height:auto}}
 </style>
 </head>
 <body>
@@ -378,57 +308,108 @@ dialog::backdrop{background:rgba(4,2,10,.72)}
     <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
       <line class="hp" x1="0" y1="0" x2="0" y2="6"/>
     </pattern>
-    <linearGradient id="scan-g" x1="0" x2="1" y1="0" y2="0">
-      <stop offset="0" stop-color="#2DE2F0" stop-opacity="0"/><stop offset=".5" stop-color="#2DE2F0" stop-opacity=".55"/><stop offset="1" stop-color="#2DE2F0" stop-opacity="0"/>
-    </linearGradient>
+    <!-- PROTÓN: contorno lateral de cada pieza de proton/proton_arm.glb, en mm y con origen en su junta -->
+    <path id="cad-base" d="M-75.1 -0.9L-74.6 5.6L-73.0 6.8L-64.5 7.0L-62.3 7.6L-55.2 7.0L26.5 7.6L29.3 7.0L55.2 7.0L62.3 7.6L73.8 6.4L75.1 4.5L75.2 -0.6L73.7 -3.2L67.7 -4.9L62.8 -7.9L59.3 -11.8L56.9 -16.2L55.7 -22.8L55.6 -59.8L54.8 -61.7L51.6 -63.6L50.9 -67.0L49.6 -68.5L47.2 -69.0L-10.8 -68.4L-18.6 -68.9L-48.1 -68.9L-50.6 -67.8L-51.7 -63.6L-54.7 -61.7L-55.6 -60.2L-55.7 -22.8L-56.9 -16.3L-59.7 -11.2L-62.9 -7.9L-67.1 -5.2L-74.4 -2.6Z"/>
+    <path id="cad-l1" d="M-55.7 -64.1L-55.0 -62.0L-52.9 -61.0L-35.5 -61.1L-33.4 -61.5L-30.9 -61.0L-28.1 -61.5L-25.8 -61.1L-22.6 -61.5L-14.7 -61.1L4.2 -61.5L23.2 -61.1L25.8 -61.5L35.1 -61.0L41.4 -61.5L52.0 -60.9L54.4 -61.6L55.5 -63.4L55.6 -68.2L54.5 -75.0L51.5 -80.9L45.3 -88.6L43.4 -94.4L43.8 -101.2L49.1 -112.3L50.7 -121.9L50.1 -127.4L48.8 -132.1L44.4 -140.0L41.3 -143.5L33.4 -149.0L24.2 -151.6L19.5 -151.8L11.4 -151.1L6.1 -148.8L-0.2 -144.5L-3.5 -141.2L-6.2 -137.4L-9.9 -128.1L-10.6 -120.8L-10.0 -115.3L-8.5 -111.3L-7.2 -102.5L-8.2 -96.2L-11.1 -90.5L-15.2 -85.7L-21.4 -82.2L-45.2 -77.6L-49.4 -75.9L-52.2 -73.5L-54.3 -70.5L-55.6 -66.6ZM6.9 -121.7L6.1 -125.9L7.7 -128.5L12.0 -132.6L29.0 -132.4L32.3 -126.8L35.6 -108.1L35.4 -106.3L30.6 -102.6L23.6 -100.1L16.4 -100.1L9.8 -102.3L8.1 -103.5L7.5 -104.8L10.1 -111.2L9.0 -114.8L6.3 -117.5Z"/>
+    <path id="cad-l2" d="M-24.4 -33.4L-22.5 -27.2L-22.8 -11.0L-24.1 -4.0L-24.3 1.8L-23.4 7.7L-19.8 14.5L-17.4 17.6L-13.4 20.6L-8.4 23.2L-3.8 24.4L3.6 24.6L7.8 23.4L14.1 20.4L17.5 17.2L21.0 12.4L23.4 7.4L24.3 1.5L22.8 -12.1L22.7 -25.7L24.7 -31.5L24.1 -35.5L24.4 -118.8L22.9 -125.6L20.8 -129.6L15.8 -135.4L8.8 -139.5L0.7 -141.1L-5.0 -140.6L-10.4 -138.8L-15.6 -135.5L-18.5 -132.4L-21.4 -128.8L-23.6 -123.5L-24.4 -114.4ZM-7.8 -121.1L-9.4 -121.7L-10.3 -123.4L-10.0 -125.9L-8.5 -127.1L7.8 -127.2L9.4 -126.6L10.3 -124.6L10.3 -108.7L9.8 -107.0L8.3 -106.2L5.5 -106.1L3.5 -107.5L3.1 -110.1L4.7 -116.3L4.1 -119.2L2.8 -120.8L0.6 -121.6Z"/>
+    <path id="cad-l3" d="M-41.7 -72.7L-45.1 -62.3L-40.3 -32.8L-38.1 -29.9L-32.7 -25.7L-25.4 -24.7L-23.9 -23.2L-19.6 -3.6L-17.1 16.4L-16.5 18.0L-14.8 19.4L-13.0 19.7L1.2 16.5L16.5 15.6L18.0 14.8L19.7 12.5L22.7 11.3L23.7 9.1L21.0 -20.1L21.5 -23.0L22.5 -24.4L25.3 -25.1L30.1 -28.4L35.3 -28.1L36.9 -28.7L40.2 -32.3L42.5 -36.0L43.5 -38.9L47.2 -57.2L43.1 -69.5L41.7 -70.5L40.3 -70.6L38.9 -70.0L38.0 -68.6L34.0 -40.5L32.5 -39.7L30.0 -40.0L14.1 -37.7L-19.4 -37.6L-26.2 -38.3L-27.7 -40.0L-36.5 -71.6L-37.4 -73.0L-39.6 -73.7Z"/>
+    <path id="cad-l4" d="M-33.3 -79.2L-33.3 -45.5L-32.0 -40.1L-30.1 -38.5L29.5 -38.3L31.7 -39.6L32.5 -42.9L34.7 -45.4L35.0 -56.1L36.0 -57.4L38.7 -58.5L39.6 -60.2L39.6 -69.6L38.7 -71.5L35.9 -72.7L35.0 -73.9L34.8 -79.3L32.2 -82.3L31.8 -85.8L30.2 -88.5L30.0 -99.8L29.0 -101.7L25.5 -104.7L24.3 -107.3L24.1 -135.3L24.7 -137.8L24.0 -145.5L19.5 -154.4L15.5 -158.5L9.1 -162.3L1.0 -163.8L-5.7 -163.3L-10.1 -161.8L-13.2 -160.1L-17.9 -156.2L-22.5 -149.4L-24.4 -143.2L-24.7 -139.0L-24.2 -136.2L-24.2 -107.9L-25.2 -105.1L-28.9 -102.0L-30.1 -99.4L-30.2 -88.5L-31.8 -85.9L-31.9 -82.2ZM-10.3 -147.6L-9.8 -149.3L-8.1 -150.2L7.7 -150.2L9.4 -149.6L10.3 -147.6L9.8 -135.7L10.3 -131.7L9.7 -130.0L8.3 -129.2L5.1 -129.1L3.1 -130.5L2.9 -132.3L4.9 -139.4L2.6 -143.7L0.9 -144.4L-7.4 -144.2L-9.8 -145.6Z"/>
+    <path id="cad-l5" d="M-72.8 -60.7L-71.0 -53.2L-65.9 -46.8L-57.8 -43.5L-51.1 -42.3L-44.9 -38.8L-38.0 -29.7L-34.9 -27.5L-23.4 -23.4L-22.8 -21.7L-22.8 -9.1L-24.8 1.5L-19.4 14.3L-16.5 18.8L-14.4 20.2L1.1 24.9L14.2 20.0L16.8 16.7L22.5 11.4L24.0 6.2L23.1 -5.8L23.0 -23.2L24.3 -24.6L31.3 -25.7L35.5 -27.8L40.5 -32.5L43.2 -37.1L44.0 -40.5L44.4 -48.6L44.3 -86.3L41.2 -90.2L39.7 -91.0L32.8 -90.0L31.0 -88.2L31.2 -43.4L30.4 -40.5L27.9 -38.2L18.6 -37.6L-23.7 -37.7L-26.2 -38.8L-27.1 -40.7L-26.4 -42.4L-23.1 -43.9L-21.9 -45.9L-21.5 -65.6L-22.2 -89.7L-26.0 -92.4L-27.5 -95.3L-28.5 -100.3L-33.8 -106.9L-39.8 -108.9L-58.1 -109.0L-61.9 -108.1L-68.1 -104.1L-72.7 -95.7Z"/>
+    <path id="cad-l6" d="M-27.3 -84.6L-27.2 -49.3L-26.3 -47.5L-23.4 -46.1L-21.5 -43.6L-19.9 -43.1L29.2 -43.1L31.8 -44.5L32.3 -53.1L34.2 -56.7L33.8 -68.1L34.2 -77.9L31.8 -81.5L31.8 -89.7L28.9 -93.1L27.6 -100.7L25.8 -103.8L23.3 -106.2L19.8 -108.0L15.7 -108.7L-4.6 -108.7L-9.2 -107.3L-12.3 -105.1L-14.5 -102.4L-17.5 -93.5L-21.6 -91.0L-23.5 -88.2L-26.3 -87.0Z"/>
+    <path id="cad-cam" d="M30.7 -82.4L30.8 -51.9L31.6 -50.4L32.9 -49.6L42.2 -49.4L46.2 -47.1L75.6 -47.5L76.7 -48.5L77.2 -50.1L76.9 -85.8L74.5 -87.4L46.2 -87.4L42.2 -85.1L32.3 -84.7Z"/>
   </defs>
 </svg>
 
-<div class="sheet">
-  <div class="zones" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
-  <div class="zones-side" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
-  <div class="frame">
-
-    <header class="top pad">
-      <a class="brand" href="#inicio" aria-label="Adán López Lozano">
-        <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.5" fill="none" stroke="var(--cyan)" stroke-width="1.5"/><line x1="4" y1="17" x2="30" y2="17" stroke="var(--magenta)" stroke-width="1"/><text x="17" y="14" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor" font-family="Tektur, Archivo, Arial, sans-serif">ALL</text><text x="17" y="27" text-anchor="middle" font-size="7.5" fill="currentColor" font-family="Tektur, Archivo, Arial, sans-serif">00</text></svg>
-        <span>Adán López Lozano<small data-i="brandSub">Mecatrónica · Ibero</small></span>
-      </a>
-      <nav class="nav" aria-label="Principal">
-        <a href="#proyectos" data-i="navProjects">Proyectos</a>
-        <a href="#acerca" data-i="navAbout">Acerca</a>
-        <a href="#contacto" data-i="navContact">Contacto</a>
-        <span class="lang" role="group" aria-label="Idioma / Language">
-          <button type="button" id="lang-es" data-lang="es" aria-pressed="true">ES</button>
-          <button type="button" id="lang-en" data-lang="en" aria-pressed="false">EN</button>
-        </span>
-      </nav>
-    </header>
+<div class="shell">
+  <header class="side">
+    <a class="brand" href="#inicio">Adán López Lozano</a>
+    <p class="sub" data-i="brandSub">Ingeniería Mecatrónica y Sistemas Ciberfísicos, Ibero</p>
+    <nav class="nav" aria-label="Principal">
+      <a href="#inicio" data-i="navHome">Inicio</a>
+      <a href="#proton">PROTÓN</a>
+      <a href="#proyectos" data-i="navProjects">Proyectos</a>
+      <a href="#acerca" data-i="navAbout">Acerca de mí</a>
+      <a href="#contacto" data-i="navContact">Contacto</a>
+    </nav>
+    <span class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" id="lang-es" data-lang="es" aria-pressed="true">ES</button>
+      <button type="button" id="lang-en" data-lang="en" aria-pressed="false">EN</button>
+    </span>
+    <div class="reach" id="reach"></div>
+  </header>
+  <main>
 
     <section class="hero pad" id="inicio">
-      <div>
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-i="heroEyebrow">Abierto a prácticas en robótica · CDMX</span></p>
+      <div class="hero-txt">
         <h1 id="hero-h">Diseño y construyo robots, del chasis al nodo de ROS 2.</h1>
-        <p class="lead" id="hero-p"></p>
+        <p class="lead" id="hero-p">Soy Adán López Lozano, estudiante de Ingeniería Mecatrónica y Sistemas Ciberfísicos en la Universidad Iberoamericana.</p>
+        <dl class="awards" id="awards"></dl>
         <div class="actions">
           <a class="btn primary" href="#proyectos" data-i="ctaProjects">Ver proyectos</a>
-          <a class="btn" id="cta-docs" target="_blank" rel="noopener" data-i="ctaDocs">Documentación en GitHub</a>
+          <a class="btn" id="cta-docs" href="https://github.com/flkochu/flkochu.github.io/tree/main/docs" target="_blank" rel="noopener" data-i="ctaDocs">Documentación en GitHub</a>
         </div>
-        <dl class="stats" id="stats"></dl>
       </div>
-      <figure class="hero-fig" style="margin:0" id="hero-fig"></figure>
+      <!-- 1 unidad = 1 mm; piso en y=0. La pose inicial coincide con REST en el script. -->
+      <figure class="arm" id="arm" data-see="under">
+        <svg viewBox="-255 -822 745 830" role="img" aria-labelledby="arm-cap">
+          <line class="gnd" x1="-255" y1="1" x2="490" y2="1"/>
+          <g aria-hidden="true">
+            <path class="stem" stroke-width="9" d="M448 0C440 -180 462 -380 446 -822"/>
+            <path class="stem" stroke-width="5" d="M448 -690C420 -728 385 -744 347 -740M452 -455C430 -486 402 -496 376 -493M452 -260C428 -290 408 -296 392 -294"/>
+            <path class="lf" transform="translate(392 -294) rotate(170) scale(0.7)" d="M0 0C14 -26 60 -34 104 0C60 20 18 18 0 0Z"/><path class="lf" transform="translate(446 -200) rotate(-14) scale(0.4)" d="M0 0C14 -26 60 -34 104 0C60 20 18 18 0 0Z"/><path class="lf" transform="translate(452 -400) rotate(12) scale(0.36)" d="M0 0C14 -26 60 -34 104 0C60 20 18 18 0 0Z"/><path class="lf" transform="translate(446 -600) rotate(196) scale(0.45)" d="M0 0C14 -26 60 -34 104 0C60 20 18 18 0 0Z"/><path class="lf" transform="translate(447 -770) rotate(8) scale(0.4)" d="M0 0C14 -26 60 -34 104 0C60 20 18 18 0 0Z"/>
+          </g>
+          <g class="leaf" transform="translate(347.5 -740.2) rotate(188)">
+            <path class="lf t" d="M0 0C14 -20 60 -28 112 0C60 26 18 24 0 0Z"/>
+            <path class="face o" d="M4 4C22 24 64 26 108 2"/><path class="face u" d="M4 -4C20 -20 64 -27 108 -2"/>
+          </g>
+          <g class="leaf" transform="translate(375.8 -493.4) rotate(164)">
+            <path class="lf t" d="M0 0C14 -20 60 -28 112 0C60 26 18 24 0 0Z"/>
+            <path class="face o" d="M4 4C22 24 64 26 108 2"/><path class="face u" d="M4 -4C20 -20 64 -27 108 -2"/>
+          </g>
+          <rect class="acr" x="-200" y="-239" width="400" height="204"/>
+          <rect class="in" x="-105" y="-100" width="70" height="50"/><rect class="in" x="15" y="-147" width="90" height="12"/><rect class="in" x="45" y="-167" width="70" height="12"/>
+          <path class="alu" d="M-193 -228H193V-42H-193ZM0 -228V-42"/>
+          <circle class="tire" cx="-150" cy="-50" r="50"/><circle class="hub" cx="-150" cy="-50" r="26"/><circle class="tire" cx="150" cy="-50" r="50"/><circle class="hub" cx="150" cy="-50" r="26"/>
+          <g transform="translate(30 -245.8)"><use class="red" href="#cad-base"/><use class="red" href="#cad-l1"/></g>
+          <g id="a2" transform="translate(50 -367.7) rotate(66.2)">
+            <g id="a3" transform="translate(0 -116.5) rotate(-49.6)">
+              <g id="a5" transform="translate(0 -139.5) rotate(-63.4)">
+                <path class="fov" d="M76.5 -67.1L236.5 -155.8V21.6Z"/><path class="ray" d="M236.5 -155.8L76.5 -67.1L236.5 21.6"/>
+                <use class="red" href="#cad-l5"/><use class="red" href="#cad-l6"/><use class="red" href="#cad-cam"/>
+                <rect class="lens" x="74" y="-80" width="5" height="26"/>
+              </g>
+              <use class="red" href="#cad-l4"/><use class="red" href="#cad-l3"/>
+            </g>
+            <use class="red" href="#cad-l2"/>
+          </g>
+          <g id="arm-tags" aria-hidden="true"><g transform="translate(50.0 -367.7)"><circle r="19"/><text y="6.5" text-anchor="middle">J2</text></g><g transform="translate(156.6 -414.7)"><circle r="19"/><text y="6.5" text-anchor="middle">J3</text></g><g transform="translate(196.4 -548.4)"><circle r="19"/><text y="6.5" text-anchor="middle">J5</text></g></g>
+          <circle class="grip" id="arm-grip" r="54"/>
+        </svg>
+        <div class="pend">
+          <div id="r2"><span class="h">J2 <b>66°</b></span><div class="trk"><i></i></div></div>
+          <div id="r3"><span class="h">J3 <b>-50°</b></span><div class="trk"><i></i></div></div>
+          <div id="r5"><span class="h">J5 <b>-63°</b></span><div class="trk"><i></i></div></div>
+          <div><div class="see" id="arm-see" role="status"></div><div class="dst" id="arm-dst"></div></div>
+        </div>
+        <div class="poses">
+          <button type="button" data-pose="under" data-i="poseUnder">Mirar el envés</button>
+          <button type="button" data-pose="top" data-i="poseTop">Mirar por arriba</button>
+          <button type="button" data-pose="fold" data-i="poseFold">Plegar</button>
+          <button type="button" class="to3d" id="arm-3d" data-i="pose3d">Ver esta pose en 3D</button>
+        </div>
+        <figcaption id="arm-cap" data-i="armCap">Mueve la cámara de PROTÓN: el brazo la sigue y trata de apuntar a una hoja.</figcaption>
+      </figure>
     </section>
 
     <section class="sec pad" id="proton">
-      <div class="sec-head rv">
+      <div class="sec-head">
         <div>
           <h2 data-i="protonH">PROTÓN en 3D</h2>
           <p data-i="protonP"></p>
         </div>
-        <div class="stamp" aria-label="First Prize, Huawei ICT Competition 2025–2026"><b>FIRST PRIZE</b><span>Huawei ICT Competition 2025–2026</span></div>
       </div>
       <div class="sim-mount" id="sim-mount"></div>
-      <div class="proton-row rv">
+      <div class="proton-row">
         <figure>
           <video id="proton-video" src="media/proton-invernadero.mp4" poster="media/proton-invernadero.jpg" muted loop playsinline autoplay preload="metadata" aria-label="PROTÓN avanzando entre plantas de jitomate"></video>
           <figcaption data-i="vidCap">Prueba en un invernadero de jitomate</figcaption>
@@ -449,34 +430,33 @@ dialog::backdrop{background:rgba(4,2,10,.72)}
     </section>
 
     <section class="sec pad" id="proyectos">
-      <div class="sec-head rv">
+      <div class="sec-head">
         <div>
           <h2 data-i="projectsH">Proyectos</h2>
           <p data-i="projectsP"></p>
         </div>
       </div>
-      <div class="layers rv" id="layers" role="group"></div>
-      <div class="grid rv" id="grid"></div>
+      <div class="layers" id="layers" role="group"></div>
+      <div class="grid" id="grid"></div>
     </section>
 
     <section class="sec pad" id="acerca">
-      <div class="sec-head rv"><h2 data-i="aboutH">Acerca de mí</h2></div>
-      <div class="about rv">
-        <figure class="portrait" style="margin:0">
-          <div class="ph" id="ph"></div>
-          <figcaption data-i="figCap"></figcaption>
-        </figure>
+      <div class="sec-head"><h2 data-i="aboutH">Acerca de mí</h2></div>
+      <div class="about">
         <div class="prose" id="about-prose"></div>
+        <div>
+          <figure class="portrait" id="portrait" hidden><figcaption data-i="figCap"></figcaption></figure>
         <div class="tools">
           <h3 data-i="toolsH">Herramientas</h3>
           <dl id="tools"></dl>
+        </div>
         </div>
       </div>
     </section>
 
     <section class="sec pad" id="contacto">
-      <div class="sec-head rv"><h2 data-i="contactH">Contacto</h2></div>
-      <div class="contact rv">
+      <div class="sec-head"><h2 data-i="contactH">Contacto</h2></div>
+      <div class="contact">
         <div>
           <p class="big" id="contact-p"></p>
           <div class="actions" id="contact-cta"></div>
@@ -485,16 +465,8 @@ dialog::backdrop{background:rgba(4,2,10,.72)}
       </div>
     </section>
 
-    <footer class="foot">
-      <div class="revs">
-        <table>
-          <thead><tr><th>Rev.</th><th data-i="revDate">Fecha</th><th data-i="revDesc">Descripción</th></tr></thead>
-          <tbody><tr><td>A</td><td>2026-10-14</td><td data-i="rev1">Primera publicación</td></tr><tr><td>B</td><td>2026-10-15</td><td data-i="rev2">Huawei ICT, PROTÓN en 3D y tres proyectos</td></tr><tr><td>C</td><td>2026-10-15</td><td data-i="rev3">Atlas con gemelo 3D; fuera cuatro proyectos</td></tr><tr><td>D</td><td>2026-10-15</td><td data-i="rev4">Paleta neón y mini sumo en 3D</td></tr><tr><td>E</td><td>2026-10-21</td><td data-i="rev5">Rediseño visual y LinkedIn</td></tr></tbody>
-        </table>
-      </div>
-      <div class="tb" id="tb"></div>
-    </footer>
-  </div>
+    <footer class="foot pad"><span data-i="inst"></span><span id="upd"></span></footer>
+  </main>
 </div>
 
 <dialog id="dlg" aria-labelledby="dlg-title">
@@ -522,20 +494,23 @@ dialog::backdrop{background:rgba(4,2,10,.72)}
 const EMAIL = "lopezlozanoadan1@gmail.com";
 const GITHUB = "https://github.com/flkochu";
 const LINKEDIN = "https://www.linkedin.com/in/adan-lopez-lozano-586b75325/";
+const INTEL = "https://www.intel.com/content/www/us/en/corporate/artificial-intelligence/impact-festival.html";
 const DOCS = "https://github.com/flkochu/flkochu.github.io/blob/main/docs/";
-const UPDATED = "2026-10-21";
+const UPDATED = "2026-12-24";
 
 const UI = {
  es:{
-  navProjects:"Proyectos", navAbout:"Acerca", navContact:"Contacto", brandSub:"Mecatrónica · Ibero",
-  heroEyebrow:"Abierto a prácticas en robótica · CDMX",
-  heroH:"Diseño y construyo [robots], del chasis al nodo de [ROS 2].",
-  heroP:"Soy Adán López Lozano, estudiante de Ingeniería Mecatrónica y Sistemas Ciberfísicos en la Universidad Iberoamericana, becario de investigación y miembro del club de robótica. Con mi equipo ganamos el [First Prize de la Huawei ICT Competition 2025–2026] con PROTÓN.",
-  stats:[["First Prize","Huawei ICT Competition 2025–26","var(--magenta)"],["Paper","aceptado en COMRob","var(--yellow)"],["{n}","proyectos documentados","var(--cyan)"],["ROS 2","Jazzy · MoveIt2 · micro-ROS","var(--violet)"]],
-  protonH:"PROTÓN en 3D", protonP:"El robot con el que ganamos en la Huawei ICT Competition. El brazo usa las piezas CAD reales y el chasis está aproximado a partir de fotos: mueve las articulaciones, prueba las poses o maneja el robot.",
+  navProjects:"Proyectos", navAbout:"Acerca de mí", navContact:"Contacto", brandSub:"Ingeniería Mecatrónica y Sistemas Ciberfísicos, Ibero. Becario de investigación.", navHome:"Inicio",
+  heroH:"Diseño y construyo robots, del chasis al nodo de ROS 2.",
+  heroP:"Estudio en la Universidad Iberoamericana, soy becario de investigación y miembro del club de robótica. PROTÓN, mi brazo de 6 GDL, se integró en Plague Bot VR, el robot con el que ganamos estos premios. Busco prácticas en robótica en la Ciudad de México.",
+  awards:[["Global Award","Intel AI Global Impact Festival 2026",INTEL],["First Prize","Huawei ICT Competition 2025–2026"],["Paper presentado","COMRob 2026, Congreso Mexicano de Robótica"]],
+  poseUnder:"Mirar el envés", poseTop:"Mirar por arriba", poseFold:"Plegar", pose3d:"Ver esta pose en 3D",
+  armCap:"Mueve la cámara de PROTÓN: el brazo la sigue y trata de apuntar a una hoja. De perfil, el envés solo lo alcanza en las hojas altas. Dibujo a escala, con el contorno de las piezas CAD y los límites reales de ±90°. El chasis es aproximado.",
+  see:{under:"Ve el envés",top:"Ve por arriba",out:"Sin hoja a la vista"}, dist:"Hoja a {d} mm",
+  protonH:"PROTÓN en 3D", protonP:"PROTÓN es el prototipo del brazo de 6 GDL que se integró en Plague Bot VR, el robot con el que ganamos en Huawei ICT Competition e Intel AI Global Impact Festival. El brazo usa las piezas CAD reales y el chasis está aproximado a partir de fotos: mueve las articulaciones, prueba las poses o maneja el robot.",
   vidCap:"Prueba en un invernadero de jitomate", photoCap:"PROTÓN armado", roleH:"Mi parte en el equipo", protonOpen:"Ver la ficha completa", protonFull:"Simulación en pantalla completa",
-  protonRole:["Toda la electrónica: tres ESP32, drivers BTS7960 con encoders, IMU y PCA9685 para los servos.","El chasis y su control de movimiento, con PID por rueda, anti-windup y corte si un motor se bloquea.","El control del brazo de 6 GDL por MQTT y su integración con ROS 2 Jazzy y MoveIt2.","El paper aceptado en COMRob."],
-  simLoading:"Cargando el modelo 3D…", sim:"Ver en 3D", full:"Pantalla completa", rev2:"Huawei ICT, PROTÓN en 3D y tres proyectos", rev3:"Atlas con gemelo 3D; fuera cuatro proyectos", rev4:"Paleta neón y mini sumo en 3D",
+  protonRole:["Toda la electrónica: tres ESP32, drivers BTS7960 con encoders, IMU y PCA9685 para los servos.","El chasis y su control de movimiento, con PID por rueda, anti-windup y corte si un motor se bloquea.","El control del brazo de 6 GDL por MQTT y su integración con ROS 2 Jazzy y MoveIt2.","El paper aceptado y presentado en COMRob."],
+  simLoading:"Cargando el modelo 3D…", sim:"Ver en 3D", full:"Pantalla completa",
   ctaProjects:"Ver proyectos", ctaDocs:"Documentación en GitHub",
   projectsH:"Proyectos",
   projectsP:"Cada plano dice qué hice yo dentro del proyecto. Filtra por capa o abre uno para ver el detalle.",
@@ -543,32 +518,33 @@ const UI = {
   mine:"Mi parte", ctx:"Contexto", did:"Qué hice", next:"Siguiente", stack:"Herramientas", links:"Enlaces",
   layersF:"Capas", statusF:"Estado", yearF:"Año",
   doc:"Documentación completa", site:"Abrir la guía", repo:"Repositorio", ref:"Diseño base",
-  refProf:"Repo de referencia del profesor", repoArm:"Brazo: URDF y simulación", atlasDoc:"Documentación con gemelo 3D", sumo3d:"Modelo 3D y sensores", open3d:"Abrir en 3D",
+  refProf:"Repo de referencia del profesor", repoArm:"Brazo: URDF y simulación", intel:"Premio de Intel", atlasDoc:"Documentación con gemelo 3D", sumo3d:"Modelo 3D y sensores", open3d:"Abrir en 3D",
   close:"Cerrar", prev:"Anterior", nextP:"Siguiente",
   aboutH:"Acerca de mí", toolsH:"Herramientas", figCap:"Adán López Lozano, Ciudad de México",
   about:[
    "Estudio Ingeniería Mecatrónica y Sistemas Ciberfísicos en la Ibero, en la Ciudad de México. Soy becario de investigación con el Prof. Huber Girón, miembro del club de robótica y compito en torneos de robótica.",
    "Me gusta llevar un robot completo: del cálculo y el CAD a la electrónica, el firmware y ROS 2. Cuando aprendo algo para una materia, lo convierto en una guía para mis compañeros.",
-   "Con PROTÓN ganamos el First Prize de la Huawei ICT Competition 2025–2026; ahí me tocó la electrónica, el chasis y el control del robot. Ahora preparo la presentación del paper en COMRob, sigo con el control de Atlas y llevo un perro cuadrúpedo a ROS 2 Jazzy."
+   "Con Plague Bot VR, que integra mi brazo PROTÓN, ganamos el First Prize de la Huawei ICT Competition 2025–2026 y un Global Award de Intel AI Global Impact Festival 2026; ahí me tocó la electrónica, el chasis y el control del robot. El paper ya se presentó en COMRob. Ahora sigo con el control de Atlas y llevo un perro cuadrúpedo a ROS 2 Jazzy."
   ],
   tools:[["Robótica","ROS 2 Jazzy, MoveIt2, micro-ROS, slam_toolbox, RViz, Gazebo"],["Embebidos","ESP32, ESP-IDF, FreeRTOS, Teensy 4.1, Arduino, MicroPython, MQTT"],["Visión e IA","OpenCV, ArUco, YOLO, MediaPipe, scikit-learn"],["Diseño mecánico","Fusion 360, impresión 3D, MATLAB"],["Programación","Python, C/C++, JavaScript, SQL, LaTeX"]],
   contactH:"Contacto",
-  contactP:"Busco lugares como becario y becario de investigación en [robótica, sistemas embebidos y automatización].",
+  contactP:"Busco lugares como becario y becario de investigación en robótica, sistemas embebidos y automatización.",
   email:"Correo", copy:"Copiar", copied:"Copiado", copyFail:"Texto seleccionado", writeMe:"Escríbeme", openSheet:"Ver ficha",
-  revDate:"Fecha", revDesc:"Descripción", rev1:"Primera publicación", rev5:"Rediseño visual y LinkedIn",
-  tb:{drawn:"Dibujó",inst:"Institución",instV:"Universidad Iberoamericana Ciudad de México, Ingeniería Mecatrónica y Sistemas Ciberfísicos",dwg:"Plano",scale:"Escala",sheet:"Hoja",rev:"Rev.",date:"Actualizado",count:"Proyectos",status:"Estado",statusV:"Publicado"},
+  inst:"Universidad Iberoamericana, Ciudad de México", updated:"Actualizado el {d}",
   d:{accepted:"ACEPTADO",fracture:"fractura",side:"Vista lateral, sin escala",proton:"PROTÓN, brazo de 6 GDL",range:"±90° por articulación",front:"frente",ramp:"rampa",setp:"consigna",map:"mapa 2D",votes:"votos de 200 árboles",feat:"8 características"}
  },
  en:{
-  navProjects:"Projects", navAbout:"About", navContact:"Contact", brandSub:"Mechatronics · Ibero",
-  heroEyebrow:"Open to robotics internships · Mexico City",
-  heroH:"I design and build [robots], from the chassis to the [ROS 2] node.",
-  heroP:"I’m Adán López Lozano, a Mechatronics and Cyber-Physical Systems Engineering student at Universidad Iberoamericana, a research assistant and a member of the robotics club. My team and I won [First Prize at the Huawei ICT Competition 2025–2026] with PROTÓN.",
-  stats:[["First Prize","Huawei ICT Competition 2025–26","var(--magenta)"],["Paper","accepted at COMRob","var(--yellow)"],["{n}","documented projects","var(--cyan)"],["ROS 2","Jazzy · MoveIt2 · micro-ROS","var(--violet)"]],
-  protonH:"PROTÓN in 3D", protonP:"The robot that won at the Huawei ICT Competition. The arm uses the real CAD parts and the chassis is approximated from photos: move the joints, try the poses or drive the robot.",
+  navProjects:"Projects", navAbout:"About me", navContact:"Contact", brandSub:"Mechatronics and Cyber-Physical Systems Engineering, Ibero. Research assistant.", navHome:"Home",
+  heroH:"I design and build robots, from the chassis to the ROS 2 node.",
+  heroP:"I study at Universidad Iberoamericana, where I’m a research assistant and a member of the robotics club. PROTÓN, my 6-DOF arm, was integrated into Plague Bot VR, the robot that won us these awards. I’m looking for a robotics internship in Mexico City.",
+  awards:[["Global Award","Intel AI Global Impact Festival 2026",INTEL],["First Prize","Huawei ICT Competition 2025–2026"],["Paper presented","COMRob 2026, Mexican Robotics Congress"]],
+  poseUnder:"Look underneath", poseTop:"Look from above", poseFold:"Fold", pose3d:"See this pose in 3D",
+  armCap:"Move PROTÓN’s camera: the arm follows and tries to keep it aimed at a leaf. In side view, it can only reach the underside of the high leaves. Drawn to scale, with the outline of the CAD parts and the real ±90° limits. The chassis is approximate.",
+  see:{under:"Sees underside",top:"Sees top side",out:"No leaf in view"}, dist:"Leaf at {d} mm",
+  protonH:"PROTÓN in 3D", protonP:"PROTÓN is the 6-DOF arm prototype integrated into Plague Bot VR, the robot that won at the Huawei ICT Competition and the Intel AI Global Impact Festival. The arm uses the real CAD parts and the chassis is approximated from photos: move the joints, try the poses or drive the robot.",
   vidCap:"Test run in a tomato greenhouse", photoCap:"PROTÓN assembled", roleH:"My part on the team", protonOpen:"See the full sheet", protonFull:"Full-screen simulation",
-  protonRole:["All the electronics: three ESP32 boards, BTS7960 drivers with encoders, an IMU and a PCA9685 for the servos.","The chassis and its motion control, with per-wheel PID, anti-windup and a cutoff if a motor stalls.","Control of the 6-DOF arm over MQTT and its integration with ROS 2 Jazzy and MoveIt2.","The paper accepted at COMRob."],
-  simLoading:"Loading the 3D model…", sim:"See in 3D", full:"Full screen", rev2:"Huawei ICT, PROTÓN in 3D and three projects", rev3:"Atlas with 3D twin; four projects removed", rev4:"Neon palette and mini sumo in 3D",
+  protonRole:["All the electronics: three ESP32 boards, BTS7960 drivers with encoders, an IMU and a PCA9685 for the servos.","The chassis and its motion control, with per-wheel PID, anti-windup and a cutoff if a motor stalls.","Control of the 6-DOF arm over MQTT and its integration with ROS 2 Jazzy and MoveIt2.","The paper accepted and presented at COMRob."],
+  simLoading:"Loading the 3D model…", sim:"See in 3D", full:"Full screen",
   ctaProjects:"See projects", ctaDocs:"Documentation on GitHub",
   projectsH:"Projects",
   projectsP:"Each drawing says what I did within the project. Filter by layer or open one for the details.",
@@ -576,58 +552,55 @@ const UI = {
   mine:"My part", ctx:"Context", did:"What I did", next:"Next", stack:"Tools", links:"Links",
   layersF:"Layers", statusF:"Status", yearF:"Year",
   doc:"Full documentation", site:"Open the guide", repo:"Repository", ref:"Base design",
-  refProf:"Professor’s reference repo", repoArm:"Arm: URDF and simulation", atlasDoc:"Documentation with 3D twin", sumo3d:"3D model and sensors", open3d:"Open in 3D",
+  refProf:"Professor’s reference repo", repoArm:"Arm: URDF and simulation", intel:"Intel award", atlasDoc:"Documentation with 3D twin", sumo3d:"3D model and sensors", open3d:"Open in 3D",
   close:"Close", prev:"Previous", nextP:"Next",
   aboutH:"About me", toolsH:"Tools", figCap:"Adán López Lozano, Mexico City",
   about:[
    "I study Mechatronics and Cyber-Physical Systems Engineering at Ibero in Mexico City. I’m a research assistant with Prof. Huber Girón, a member of the robotics club, and I compete in robotics tournaments.",
    "I like taking a robot all the way: from the math and the CAD to the electronics, the firmware and ROS 2. When I learn something for a course, I turn it into a guide for my classmates.",
-   "With PROTÓN my team won First Prize at the Huawei ICT Competition 2025–2026; my part was the electronics, the chassis and the robot’s control. Now I’m preparing the paper presentation at COMRob, continuing Atlas’s control, and bringing a quadruped to ROS 2 Jazzy."
+   "With Plague Bot VR, which integrates my PROTÓN arm, my team won First Prize at the Huawei ICT Competition 2025–2026 and a Global Award at the Intel AI Global Impact Festival 2026; my part was the electronics, the chassis and the robot’s control. The paper has now been presented at COMRob. I’m currently continuing Atlas’s control and bringing a quadruped to ROS 2 Jazzy."
   ],
   tools:[["Robotics","ROS 2 Jazzy, MoveIt2, micro-ROS, slam_toolbox, RViz, Gazebo"],["Embedded","ESP32, ESP-IDF, FreeRTOS, Teensy 4.1, Arduino, MicroPython, MQTT"],["Vision and AI","OpenCV, ArUco, YOLO, MediaPipe, scikit-learn"],["Mechanical design","Fusion 360, 3D printing, MATLAB"],["Programming","Python, C/C++, JavaScript, SQL, LaTeX"]],
   contactH:"Contact",
-  contactP:"I’m looking for internships and research assistant roles in [robotics, embedded systems and automation].",
+  contactP:"I’m looking for internships and research assistant roles in robotics, embedded systems and automation.",
   email:"Email", copy:"Copy", copied:"Copied", copyFail:"Text selected", writeMe:"Email me", openSheet:"Open sheet",
-  revDate:"Date", revDesc:"Description", rev1:"First release", rev5:"Visual redesign and LinkedIn",
-  tb:{drawn:"Drawn by",inst:"Institution",instV:"Universidad Iberoamericana Mexico City, Mechatronics and Cyber-Physical Systems Engineering",dwg:"Drawing",scale:"Scale",sheet:"Sheet",rev:"Rev.",date:"Updated",count:"Projects",status:"Status",statusV:"Released"},
+  inst:"Universidad Iberoamericana, Mexico City", updated:"Updated {d}",
   d:{accepted:"ACCEPTED",fracture:"fracture",side:"Side view, not to scale",proton:"PROTÓN, 6-DOF arm",range:"±90° per joint",front:"front",ramp:"ramp",setp:"setpoint",map:"2D map",votes:"votes from 200 trees",feat:"8 features"}
  }
 };
 
 /* Capas: cada una con su tipo de línea y su pluma de color, como en CAD. El color de cada proyecto es el de su primera capa. */
 const LAYERS = [
- {id:"hw",   es:"Hardware",     en:"Hardware",          dash:"",            col:"var(--orange)"},
- {id:"sw",   es:"Software",     en:"Software",          dash:"6 3",         col:"var(--cyan)"},
- {id:"ros",  es:"ROS 2",        en:"ROS 2",             dash:"9 2 2 2",     col:"var(--violet)"},
- {id:"paper",es:"Papers",       en:"Papers",            dash:"1.5 3",       col:"var(--yellow)"},
- {id:"comp", es:"Competencias", en:"Competitions",      dash:"double",      col:"var(--magenta)"},
- {id:"lab",  es:"Becario",      en:"Research assistant",dash:"13 3",        col:"var(--mint)"},
- {id:"com",  es:"Comunidad",    en:"Community",         dash:"8 2 2 2 2 2", col:"var(--sky)"}
+ {id:"hw",   es:"Hardware",     en:"Hardware",          dash:"",            col:"var(--pen)"},
+ {id:"sw",   es:"Software",     en:"Software",          dash:"6 3",         col:"var(--pen)"},
+ {id:"ros",  es:"ROS 2",        en:"ROS 2",             dash:"9 2 2 2",     col:"var(--pen)"},
+ {id:"paper",es:"Papers",       en:"Papers",            dash:"1.5 3",       col:"var(--pen)"},
+ {id:"comp", es:"Competencias", en:"Competitions",      dash:"double",      col:"var(--pen)"},
+ {id:"lab",  es:"Becario",      en:"Research assistant",dash:"13 3",        col:"var(--pen)"},
+ {id:"com",  es:"Comunidad",    en:"Community",         dash:"8 2 2 2 2 2", col:"var(--pen)"}
 ];
 
 const P = [
 {id:"proton",feat:true,layers:["comp","hw","sw","ros"],st:"ok",year:"2026",draw:"proton",doc:"proton-brazo-ros2.md",
- links:[{k:"sim",u:"#proton"},{k:"full",u:"proton/index.html"},{k:"repoArm",u:"https://github.com/flkochu/proton-brazo-6gdl"}],
+ links:[{k:"intel",u:INTEL},{k:"sim",u:"#proton"},{k:"full",u:"proton/index.html"},{k:"repoArm",u:"https://github.com/flkochu/proton-brazo-6gdl"}],
  media:[{type:"video",src:"media/proton-invernadero.mp4",poster:"media/proton-invernadero.jpg"},{type:"img",src:"media/proton-foto.jpg"}],
- es:{t:"PROTÓN · Plague Bot VR",s:"Robot para monitorear invernaderos con visión por IA y un brazo de 6 GDL. Con mi equipo ganamos el First Prize de la Huawei ICT Competition 2025–2026.",mine:"Electrónica, chasis y control del robot",status:"First Prize, Huawei ICT",
-  ctx:"PROTÓN recorre los pasillos del invernadero, detecta plagas y madurez con YOLOv8 y deja revisar las hojas con un brazo de 6 GDL desde realidad mixta. Es un proyecto de equipo; aquí va mi parte. Con él ganamos el First Prize de la Huawei ICT Competition 2025–2026.",
+ es:{t:"Plague Bot VR y brazo PROTÓN",s:"Robot para monitorear invernaderos con visión por IA y un brazo de 6 GDL. Con mi equipo ganamos el First Prize de la Huawei ICT Competition 2025–2026 y un Global Award de Intel AI Global Impact Festival 2026.",mine:"Electrónica, chasis y control del robot",status:"Premiado por Intel y Huawei",
+  ctx:"Plague Bot VR recorre los pasillos del invernadero, detecta plagas y madurez con YOLOv8 y deja revisar las hojas con PROTÓN, su brazo de 6 GDL, desde realidad mixta. Es un proyecto de equipo; aquí va mi parte. Con él ganamos el First Prize de la Huawei ICT Competition 2025–2026 y un Global Award de Intel AI Global Impact Festival 2026.",
   did:["Toda la electrónica: tres ESP32 (Maestro, Esclava y Brazo), drivers BTS7960 con encoders, IMU MPU6050 y PCA9685 para los servos.","Chasis de perfil de aluminio con cuatro motorreductores y su control: PID por rueda con anti-windup y corte de PWM si un motor se bloquea.","Control del brazo: seis servos de 180° con límites de ±90°, comandos por WiFi y MQTT y estado a 10 Hz.","Puente de ROS 2 Jazzy a serial; la cadena /cmd_vel → nodo → ESP32 funciona.","MoveIt2 y RViz para el brazo, y una interfaz web con ángulo objetivo contra real."],
-  next:["Presentar el paper en COMRob.","Probar con MoveIt2 el URDF nuevo del brazo, que ya trae colisiones."]},
- en:{t:"PROTÓN · Plague Bot VR",s:"A greenhouse-monitoring robot with AI vision and a 6-DOF arm. My team and I won First Prize at the Huawei ICT Competition 2025–2026.",mine:"Electronics, chassis and robot control",status:"First Prize, Huawei ICT",
-  ctx:"PROTÓN drives down greenhouse aisles, detects pests and ripeness with YOLOv8, and lets an operator inspect leaves with a 6-DOF arm from mixed reality. It’s a team project; this covers my part. It won First Prize at the Huawei ICT Competition 2025–2026.",
+  next:["Probar con MoveIt2 el URDF nuevo del brazo, que ya trae colisiones."]},
+ en:{t:"Plague Bot VR and PROTÓN arm",s:"A greenhouse-monitoring robot with AI vision and a 6-DOF arm. My team and I won First Prize at the Huawei ICT Competition 2025–2026 and a Global Award at the Intel AI Global Impact Festival 2026.",mine:"Electronics, chassis and robot control",status:"Awarded by Intel and Huawei",
+  ctx:"Plague Bot VR drives down greenhouse aisles, detects pests and ripeness with YOLOv8, and lets an operator inspect leaves with PROTÓN, its 6-DOF arm, from mixed reality. It’s a team project; this covers my part. It won First Prize at the Huawei ICT Competition 2025–2026 and a Global Award at the Intel AI Global Impact Festival 2026.",
   did:["All the electronics: three ESP32 boards (Maestro, Esclava and Brazo), BTS7960 drivers with encoders, an MPU6050 IMU and a PCA9685 for the servos.","Aluminum-extrusion chassis with four gearmotors and its control: per-wheel PID with anti-windup and a PWM cutoff if a motor stalls.","Arm control: six 180° servos limited to ±90°, commands over WiFi and MQTT, and state at 10 Hz.","ROS 2 Jazzy to serial bridge; the /cmd_vel → node → ESP32 chain works.","MoveIt2 and RViz for the arm, plus a web interface showing target vs. actual angle."],
-  next:["Present the paper at COMRob.","Test the new arm URDF, which now includes collision meshes, in MoveIt2."]},
+  next:["Test the new arm URDF, which now includes collision meshes, in MoveIt2."]},
  stack:["ESP32","BTS7960","PCA9685","MPU6050","MQTT","ROS 2 Jazzy","MoveIt2","Python"]},
 
 {id:"paper",layers:["paper"],st:"ok",year:"2026",draw:"paper",doc:"paper-comrob.md",links:[],
- es:{t:"Paper de Plague Bot VR en COMRob",s:"Artículo sobre la plataforma, aceptado en el Congreso Mexicano de Robótica.",mine:"Redacción y preparación del paper",status:"Aceptado",
+ es:{t:"Paper de Plague Bot VR en COMRob",s:"Artículo sobre la plataforma, aceptado y presentado en el Congreso Mexicano de Robótica.",mine:"Redacción y preparación del paper",status:"Presentado",
   ctx:"El paper presenta Plague Bot VR: detección de plagas y madurez con YOLOv8, un manipulador de 6 GDL y teleoperación en realidad mixta.",
-  did:["Redacción del artículo en LaTeX con formato IEEE.","Corrección de citas y del orden de la bibliografía.","Anonimización del bloque de autores para la revisión ciega.","Cambios que pidieron los revisores: cinemática y espacio de trabajo del brazo, cuantificar la mejor visibilidad del envés de las hojas y dejar clara la novedad científica."],
-  next:["Presentación en COMRob."]},
- en:{t:"Plague Bot VR paper at COMRob",s:"A paper on the platform, accepted at the Mexican Robotics Congress.",mine:"Writing and preparing the paper",status:"Accepted",
+  did:["Redacción del artículo en LaTeX con formato IEEE.","Corrección de citas y del orden de la bibliografía.","Anonimización del bloque de autores para la revisión ciega.","Cambios que pidieron los revisores: cinemática y espacio de trabajo del brazo, cuantificar la mejor visibilidad del envés de las hojas y dejar clara la novedad científica."]},
+ en:{t:"Plague Bot VR paper at COMRob",s:"A paper on the platform, accepted and presented at the Mexican Robotics Congress.",mine:"Writing and preparing the paper",status:"Presented",
   ctx:"The paper presents Plague Bot VR: pest and ripeness detection with YOLOv8, a 6-DOF manipulator and mixed-reality teleoperation.",
-  did:["Wrote the paper in LaTeX, IEEE format.","Fixed citations and bibliography order.","Anonymized the author block for blind review.","Reviewer revisions: arm kinematics and workspace, quantifying the better view of leaf undersides, and stating the scientific novelty."],
-  next:["Presentation at COMRob."]},
+  did:["Wrote the paper in LaTeX, IEEE format.","Fixed citations and bibliography order.","Anonymized the author block for blind review.","Reviewer revisions: arm kinematics and workspace, quantifying the better view of leaf undersides, and stating the scientific novelty."]},
  stack:["LaTeX","IEEE"]},
 
 {id:"saludo",layers:["sw","lab"],st:"wip",year:"2026",draw:"saludo",doc:"brazo-saludo.md",links:[],
@@ -639,7 +612,7 @@ const P = [
   did:["Person detection with Ultralytics YOLO (person class).","Hand detection with MediaPipe Hands.","Sends the wave command over USB serial to the ESP32 when a person appears."]},
  stack:["Python","YOLO","MediaPipe","OpenCV","ESP32-C3","MicroPython"]},
 
-{id:"atlas",feat:true,layers:["lab","sw"],st:"ok",year:"2026",draw:"atlas",doc:"atlas-agv.md",links:[{k:"atlasDoc",u:"atlas/index.html"},{k:"refProf",u:"https://github.com/HuberGiron/Robot-uniciclo-Ibero-2"}],
+{id:"atlas",feat:true,layers:["lab","sw"],st:"ok",year:"2026",draw:"atlas",doc:"atlas-agv.md",links:[{k:"atlasDoc",u:"https://flkochu.github.io/Documentacion_Atlas/"},{k:"refProf",u:"https://github.com/HuberGiron/Robot-uniciclo-Ibero-2"}],
  es:{t:"Atlas: guiado autónomo multi-robot",s:"Plataforma omnidireccional de cuatro ruedas mecanum que ya se maneja desde realidad mixta. Documentación con gemelo 3D.",mine:"Visión ArUco, cinemática de Atlas y control de navegación",status:"Funcionando",
   ctx:"Proyecto de becario con el Prof. Huber Girón: visión, control en lazo cerrado y realidad mixta para guiar a Apolo, Odiseo y Atlas en el laboratorio. Atlas es el único holonómico: dos módulos de tracción con transmisión por cadena y cardanes, suspensión independiente y cuatro tarjetas de potencia IBERO. El código es del equipo y es privado; aquí documento mi parte.",
   did:["Detección del marcador ArUco con suavizado de pose y corrección del salto de ángulo, compatible con las dos APIs de OpenCV.","Cinemática inversa y directa de Atlas, junto con Sebas, con el orden de ruedas y la polaridad medidos en el robot.","Análisis de la configuración O de las ruedas: conserva cerca del 24 % del par de giro de una X, por eso la orientación se cierra con una medición externa.","Escalado uniforme del vector de las cuatro ruedas para que el robot no se congele cerca del destino.","Bloque de control de navegación: ley proporcional holonómica y lazo cerrado cámara → visión → control → MQTT con modo de prueba en seco.","Publicación de la pose a 15 Hz para la realidad mixta, y homografía con DLT normalizada para pasarla a metros (falta integrarla).","Documentación del robot con un gemelo cinemático en 3D."],
@@ -755,9 +728,9 @@ function dim(x1,y1,x2,y2,label,off=14){const a=Math.atan2(y2-y1,x2-x1),nx=-Math.
 const svg=(vb,inner,label)=>`<svg class="dw" viewBox="${vb}" role="img" aria-label="${label}">${inner}</svg>`;
 
 const DRAW={
- proton(d){return ground(30,370,228)+R(70,170,210,40,"k",5)+wheel(115,211,17)+wheel(235,211,17)+R(152,152,42,18,"k",2)+L(173,128,173,240,"c")+
-  link(173,146,232,76,11)+link(232,76,302,98,9)+link(302,98,322,116,7)+joint(173,146,6)+joint(232,76,6)+joint(302,98,5)+joint(322,116,4)+
-  PA("M326 119 l14 4 M324 121 l8 14")+arc(232,76,32,-74,106,"d dash")+T(272,42,"±90°","lbl")+T(70,250,d.proton,"tiny")},
+ proton(d){const u=n=>`<use class="k" href="#cad-${n}"/>`;
+  return ground(20,380,228)+`<g transform="translate(170 228) scale(.36)">`+R(-200,-235,400,200,"k",4)+L(0,-235,0,-35)+C(-150,-50,50,"jt")+C(-150,-50,19,"t")+C(150,-50,50,"jt")+C(150,-50,19,"t")+
+  `<g transform="translate(30 -245.8)">${u("base")}${u("l1")}</g><g transform="translate(50 -367.7) rotate(50)">${u("l2")}<g transform="translate(0 -116.5) rotate(45)">${u("l3")}${u("l4")}<g transform="translate(0 -139.5) rotate(-25)">${u("l5")}${u("l6")}${u("cam")}<path class="d dash" d="M286 -183L77 -67L286 49"/></g></g></g></g>`+T(20,252,d.proton,"tiny")},
  paper(d){let s=R(118,14,164,232,"k",2)+L(150,32,250,32)+L(162,40,238,40,"t");
   for(let y=56;y<=232;y+=7){if(!(y>112&&y<174))s+=L(130,y,194,y,"t");s+=L(206,y,270,y,"t")}
   s+=R(130,116,64,54,"t")+L(140,160,152,140,"k")+L(152,140,172,134,"k")+C(152,140,2.5,"f")+C(172,134,2,"f")+L(136,162,186,162,"t");
@@ -825,15 +798,6 @@ const DRAW={
 };
 function drawing(p,lang){const d=UI[lang].d;return svg("0 0 400 260",DRAW[p.draw](d),p[lang].t)}
 
-function heroDrawing(lang){const d=UI[lang].d;
- const g1=ground(40,520,404)+R(96,300,288,62,"k",6)+R(118,320,84,28,"t",2)+R(222,320,64,28,"t",2)+T(254,338,"ESP32","tiny","middle")+wheel(160,378,26)+wheel(320,378,26);
- const g2=R(206,272,68,28,"k",3)+L(240,226,240,424,"c")+link(240,268,240,236,14)+link(240,236,336,122,14)+link(336,122,448,150,12)+link(448,150,476,170,10)+link(476,170,494,186,8);
- const g3=joint(240,268,8)+joint(240,236,8)+joint(336,122,8)+joint(448,150,7)+joint(476,170,6)+joint(494,186,5)+PA("M498 190 l20 4 M496 194 l10 18 M516 194 l6 -4 M506 212 l-2 7");
- const bal=[[240,268,168,286],[240,236,170,212],[336,122,312,62],[448,150,446,92],[476,170,532,132],[494,186,536,246]];
- let g4="";bal.forEach((b,i)=>{g4+=L(b[0],b[1],b[2],b[3],"t")+C(b[2],b[3],13,"bln")+T(b[2],b[3]+3.8,"J"+(i+1),"bal","middle")});
- const g5=arc(336,122,46,-76,104,"d dash")+T(384,104,"±90°","lbl")+T(40,34,d.proton,"cap")+T(40,52,d.side,"")+T(40,68,d.range,"");
- return `<svg class="dw build" viewBox="0 0 560 430" role="img" aria-label="${d.proton}. ${d.side}"><g>${g1}</g><g>${g2}</g><g>${g3}</g><g>${g4}</g><g>${g5}</g><rect class="scan" x="20" y="0" width="520" height="2" aria-hidden="true"/></svg>`}
-
 /* ===== Glifos ===== */
 function stGlyph(st){if(st==="ok")return `<svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.6" fill="var(--ok)"/></svg>`;
  if(st==="wip")return `<svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.6" fill="none" stroke="var(--wip)" stroke-width="1.4"/><path d="M6 1.4 A4.6 4.6 0 0 1 6 10.6 Z" fill="var(--wip)"/></svg>`;
@@ -847,6 +811,7 @@ let lang=store.get("all-lang")||((navigator.language||"es").toLowerCase().starts
 let layer="all";
 let visible=P.slice();
 let current=-1;
+let arm=null;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const hl=(s,tag)=>esc(s).replace(/\[(.+?)\]/g,`<${tag}>$1</${tag}>`);
@@ -855,24 +820,24 @@ const ICON={
  in:`<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M5 7.2v4.3M5 4.7v.2M7.8 11.5V7.2m0 2.1c0-1.3.8-2.1 1.8-2.1s1.6.7 1.6 2v2.3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>`,
  code:`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`};
 const layerName=id=>{const l=LAYERS.find(x=>x.id===id);return l?l[lang]:id};
-const pen=p=>{const l=LAYERS.find(x=>x.id===p.layers[0]);return l?l.col:"var(--cyan)"};
-const layerTags=p=>p.layers.map(id=>{const l=LAYERS.find(x=>x.id===id);return `<span style="color:${l?l.col:"inherit"}">${esc(layerName(id))}</span>`}).join("<i aria-hidden=\"true\">/</i>");
+const layerTags=p=>p.layers.map(id=>{const l=LAYERS.find(x=>x.id===id);return `<span>${esc(layerName(id))}</span>`}).join("<i aria-hidden=\"true\">/</i>");
 
 function renderStatic(){const u=UI[lang];
  document.documentElement.lang=lang;
  document.querySelectorAll("[data-i]").forEach(el=>{const k=el.getAttribute("data-i");if(typeof u[k]==="string")el.textContent=u[k]});
  $("#lang-es").setAttribute("aria-pressed",lang==="es");$("#lang-en").setAttribute("aria-pressed",lang==="en");
  $("#cta-docs").href=DOCS.replace(/blob\/main\/docs\/$/,"tree/main/docs");
- $("#hero-h").innerHTML=hl(u.heroH,"em");
+ $("#hero-h").textContent=u.heroH;
  $("#hero-p").innerHTML=hl(u.heroP,"b");
- $("#stats").innerHTML=u.stats.map(([v,l,c])=>`<div style="--sc:${c}"><dt>${esc(v.replace("{n}",P.length))}</dt><dd>${esc(l)}</dd></div>`).join("");
- $("#hero-fig").innerHTML=heroDrawing(lang);
+ $("#awards").innerHTML=u.awards.map(([t,e,h])=>`<div><dt>${esc(t)}</dt><dd>${h?`<a href="${h}" target="_blank" rel="noopener">${esc(e)}</a>`:esc(e)}</dd></div>`).join("");
+ $("#reach").innerHTML=`<a class="btn primary" href="mailto:${EMAIL}">${u.writeMe}</a><a href="${esc(LINKEDIN)}" target="_blank" rel="noopener">LinkedIn</a><a href="${GITHUB}" target="_blank" rel="noopener">GitHub</a>`;
+ if(arm)arm.label();
  $("#layers").setAttribute("aria-label",u.layersLabel);
  $("#about-prose").innerHTML=u.about.map(t=>`<p>${esc(t)}</p>`).join("");
- $("#tools").innerHTML=u.tools.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${v.split(", ").map(x=>`<span>${esc(x)}</span>`).join("")}</dd>`).join("");
+ $("#tools").innerHTML=u.tools.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
  $("#dlg-close").setAttribute("aria-label",u.close);
- $("#contact-p").innerHTML=hl(u.contactP,"em");
- $("#contact-cta").innerHTML=`<a class="btn primary" href="mailto:${EMAIL}">${u.writeMe}</a>`+(LINKEDIN?`<a class="btn" href="${esc(LINKEDIN)}" target="_blank" rel="noopener">LinkedIn</a>`:"");
+ $("#contact-p").textContent=u.contactP;
+ $("#contact-cta").innerHTML=`<a class="btn primary" href="mailto:${EMAIL}">${u.writeMe}</a>`;
  let rows=`<div class="row"><span class="k">${ICON.mail}${u.email}</span><span class="v" id="mail">${EMAIL}</span><button class="copy" type="button" id="copy-mail">${u.copy}</button></div>`;
  if(LINKEDIN)rows+=`<div class="row"><span class="k">${ICON.in}LinkedIn</span><span class="v"><a href="${esc(LINKEDIN)}" target="_blank" rel="noopener">${esc(LINKEDIN.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,""))}</a></span><span></span></div>`;
  rows+=`<div class="row"><span class="k">${ICON.code}GitHub</span><span class="v"><a href="${GITHUB}" target="_blank" rel="noopener">github.com/flkochu</a></span><span></span></div>`;
@@ -880,11 +845,7 @@ function renderStatic(){const u=UI[lang];
  $("#copy-mail").addEventListener("click",copyMail);
  $("#proton-role").innerHTML=u.protonRole.map(t=>`<li>${esc(t)}</li>`).join("");
  if(simHandle)simHandle.setLang(lang); else { const pt=$("#sim-poster-txt"); if(pt) pt.textContent=u.simLoading; }
- const t=u.tb;
- $("#tb").innerHTML=`<div class="wide name"><small>${t.drawn}</small><b>Adán López Lozano</b></div>
-  <div class="wide"><small>${t.inst}</small><b>${t.instV}</b></div>
-  <div><small>${t.dwg}</small><b>ALL-00</b></div><div><small>${t.scale}</small><b>1:1</b></div><div><small>${t.sheet}</small><b>1/1</b></div><div class="rev"><small>${t.rev}</small><b>E</b></div>
-  <div class="half"><small>${t.date}</small><b>${UPDATED}</b></div><div><small>${t.count}</small><b>${P.length}</b></div><div><small>${t.status}</small><b>${t.statusV}</b></div>`;
+ $("#upd").textContent=u.updated.replace("{d}",UPDATED);
 }
 function renderLayers(){const u=UI[lang];
  const count=id=>id==="all"?P.length:P.filter(p=>p.layers.includes(id)).length;
@@ -896,11 +857,11 @@ function renderLayers(){const u=UI[lang];
 function renderGrid(){const u=UI[lang];
  visible=layer==="all"?P.slice():P.filter(p=>p.layers.includes(layer));
  const g=$("#grid");g.classList.toggle("filtered",layer!=="all");
- g.innerHTML=visible.map((p,i)=>{const c=p[lang];return `<div class="cell${p.feat?" feat":""}" style="--lc:${pen(p)}"><button type="button" class="card" data-idx="${i}" aria-haspopup="dialog">
+ g.innerHTML=visible.map((p,i)=>{const c=p[lang];return `<div class="cell"><button type="button" class="card" data-idx="${i}" aria-haspopup="dialog">
   <div class="fig">${drawing(p,lang)}</div>
-  <div class="meta"><span class="pid">${p.no}</span><span class="status">${stGlyph(p.st)}${esc(c.status)}</span></div>
+  <div class="meta"><span class="status">${stGlyph(p.st)}${esc(c.status)}</span></div>
   <h3>${esc(c.t)}</h3><p class="sum">${esc(c.s)}</p><p class="mine"><b>${u.mine}:</b> ${esc(c.mine)}</p>
-  <div class="tags">${layerTags(p)}<span class="go" aria-hidden="true">${u.openSheet} →</span></div></button></div>`}).join("");
+  <div class="tags">${layerTags(p)}<span class="go" aria-hidden="true">${u.openSheet}</span></div></button></div>`}).join("");
  g.querySelectorAll(".card").forEach(b=>b.addEventListener("click",()=>openDlg(+b.dataset.idx)));
  fillGrid();
 }
@@ -912,7 +873,7 @@ function fillGrid(){const g=$("#grid");if(!g)return;const cells=[...g.children];
 if("ResizeObserver" in window){let fw=0;new ResizeObserver(es=>{const w=Math.round(es[0].contentRect.width);if(w!==fw){fw=w;fillGrid()}}).observe(document.getElementById("grid"))}
 function linkLabel(k){const u=UI[lang];return u[k]||k}
 function fillDlg(){const p=visible[current],c=p[lang],u=UI[lang];
- $("#dlg").style.setProperty("--lc",pen(p));$("#dlg-id").textContent=p.no;$("#dlg-title").textContent=c.t;
+ $("#dlg-id").textContent=p.no;$("#dlg-title").textContent=c.t;
  $("#dlg-draw").innerHTML=p.media?`<div class="dlg-media${p.land?" land":""}">${p.media.map(m=>{if(m.type==="video")return `<video src="${m.src}" poster="${m.poster||""}" muted loop playsinline autoplay preload="metadata" aria-label="${esc(c.t)}"></video>`;
   const im=`<img src="${m.src}" alt="${esc(c.t)}" loading="lazy">`;return m.href?`<a href="${m.href}" target="_blank" rel="noopener">${im}<span>${esc(u[m.tag]||"")}</span></a>`:im}).join("")}</div>`:drawing(p,lang);
  $("#dlg-facts").innerHTML=`<dt>${u.mine}</dt><dd>${esc(c.mine)}</dd><dt>${u.statusF}</dt><dd><span class="status">${stGlyph(p.st)}${esc(c.status)}</span></dd><dt>${u.layersF}</dt><dd class="tags" style="margin:0;padding-top:6px;font-size:var(--s-1)">${layerTags(p)}</dd><dt>${u.yearF}</dt><dd>${p.year}</dd>`;
@@ -934,9 +895,8 @@ function copyMail(){const btn=$("#copy-mail"),u=UI[lang];
 
 function renderAll(){renderStatic();renderLayers();renderGrid();if($("#dlg").open)fillDlg()}
 
-/* Foto: se muestra si existe assets/img/perfil.jpg; si no, un monograma */
-function photo(){const ph=$("#ph");const mono=`<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="none" stroke="var(--cyan)" stroke-width="2"/><line x1="10" y1="60" x2="110" y2="60" stroke="var(--magenta)" stroke-width="1" stroke-dasharray="12 3 2 3"/><text x="60" y="50" text-anchor="middle" font-size="28" font-weight="800" fill="var(--ink)" font-family="Tektur, Archivo, Arial, sans-serif">ALL</text><text x="60" y="88" text-anchor="middle" font-size="16" fill="var(--yellow)" font-family="Tektur, Archivo, Arial, sans-serif">00</text></svg>`;
- ph.innerHTML=mono;const img=new Image();img.alt="Adán López Lozano";img.onload=()=>{ph.innerHTML="";ph.appendChild(img)};img.src="assets/img/perfil.jpg"}
+/* Foto: aparece solo si existe assets/img/perfil.jpg */
+function photo(){const f=$("#portrait"),img=new Image();img.alt="Adán López Lozano";img.onload=()=>{f.prepend(img);f.hidden=false};img.src="assets/img/perfil.jpg"}
 
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.lang;store.set("all-lang",lang);renderAll()}));
 $("#dlg-close").addEventListener("click",closeDlg);
@@ -945,26 +905,83 @@ $("#dlg-next").addEventListener("click",()=>{current=(current+1)%visible.length;
 $("#dlg").addEventListener("click",e=>{if(e.target===e.currentTarget)closeDlg()});
 $("#dlg").addEventListener("keydown",e=>{if(e.key==="ArrowLeft")$("#dlg-prev").click();if(e.key==="ArrowRight")$("#dlg-next").click()});
 
+/* PROTÓN de perfil. Medidas en mm de proton/sim.js (JOINTS, TCP, chasis); y crece hacia abajo, como en SVG.
+   Se mueven J2, J3 y J5, las juntas que se ven de lado; J1, J4 y J6 se quedan en 0. */
+function mountArm(root){
+ const J2=[50,-367.7],L1=116.5,L2=139.5,CAM=[76.5,-67.1],LIM=90,HALF=29;      /* HALF: mitad del campo de visión vertical (58°) */
+ const LEAF=[[292,-748],[322,-478]],TILT=[188,164],REST=[66.2,-49.6,-63.4];
+ const POSE={under:{at:[200,-650]},top:{at:[225,-575]},fold:{q:[-40,85,45]}};         /* fold: pose "Plegado" del simulador */
+ const svg=root.querySelector("svg"),grip=$("#arm-grip"),tags=[...root.querySelectorAll("#arm-tags g")],leaves=[...root.querySelectorAll(".leaf")],G=["#a2","#a3","#a5"].map($),O=["50 -367.7","0 -116.5","0 -139.5"];
+ const out=["#r2","#r3","#r5"].map($),still=matchMedia("(prefers-reduced-motion: reduce)");
+ const D=Math.PI/180,wrap=a=>((a+540)%360+360)%360-180;
+ const rot=(v,a)=>[v[0]*Math.cos(a*D)-v[1]*Math.sin(a*D),v[0]*Math.sin(a*D)+v[1]*Math.cos(a*D)],add=(a,b)=>[a[0]+b[0],a[1]+b[1]];
+ let q=REST.slice(),goal=REST.slice(),keep=REST.slice(),raf=0,last=0,visible=true,drag=null,touched=false,see="",dist=0;
+ const fk=a=>{const e=add(J2,rot([0,-L1],a[0])),w=add(e,rot([0,-L2],a[0]+a[1]));return [e,w,add(w,rot(CAM,a[0]+a[1]+a[2]))]};
+ const free=([x,y])=>y<-30&&!(x>-240&&x<240&&y>-290)&&x<400;                  /* ni piso, ni cubierta, ni tallo */
+ /* Cinemática inversa: apunta a la hoja que las juntas permitan; si un límite no deja, la orientación más cercana que sí */
+ function ik(t){const want=LEAF.map(l=>Math.atan2(l[1]-t[1],l[0]-t[0])/D);
+  for(let d=0;d<=150;d+=3){let best=null,cost=1e9;
+   LEAF.forEach((l,n)=>{for(const s of d?[1,-1]:[1]){const phi=want[n]+s*d,o=rot(CAM,phi),v=[t[0]-o[0]-J2[0],t[1]-o[1]-J2[1]],c=(v[0]*v[0]+v[1]*v[1]-L1*L1-L2*L2)/(2*L1*L2);
+    if(Math.abs(c)>1)continue;
+    for(const e of [1,-1]){const b=e*Math.acos(c),a=Math.atan2(v[0],-v[1])-Math.atan2(L2*Math.sin(b),L1+L2*Math.cos(b)),r=[wrap(a/D),b/D,0];r[2]=wrap(phi-r[0]-r[1]);
+     if(r.some(x=>Math.abs(x)>LIM)||!fk(r).every(free))continue;
+     const k=r.reduce((m,x,i)=>m+Math.abs(x-goal[i]),0)+.5*Math.hypot(l[0]-t[0],l[1]-t[1]);if(k<cost){cost=k;best=r}}}});
+   if(best)return best}
+  return null}
+ /* Fuera de alcance: el punto alcanzable más cercano en la recta hacia el centro del espacio de trabajo */
+ function solve(x,y){const c=[190,-540];for(let k=0;k<=1;k+=.04){const r=ik([x+(c[0]-x)*k,y+(c[1]-y)*k]);if(r)return r}return goal}
+ function draw(){const p=fk(q),tip=p[2],phi=q[0]+q[1]+q[2];
+  G.forEach((g,i)=>g.setAttribute("transform",`translate(${O[i]}) rotate(${q[i].toFixed(2)})`));
+  grip.setAttribute("cx",tip[0].toFixed(1));grip.setAttribute("cy",tip[1].toFixed(1));
+  out.forEach((r,i)=>{r.querySelector("b").textContent=Math.round(q[i])+"°";r.querySelector("i").style.transform=`translateX(${(q[i]/LIM*50+50).toFixed(1)}%)`;r.classList.toggle("lim",Math.abs(q[i])>LIM-1)});
+  [J2,p[0],p[1]].forEach((c,i)=>tags[i].setAttribute("transform",`translate(${c[0].toFixed(1)} ${c[1].toFixed(1)})`));
+  /* la hoja más cercana dentro del cuadro; n sale del haz */
+  let now="out",leaf=-1,near=1e9;
+  LEAF.forEach((l,i)=>{const v=[l[0]-tip[0],l[1]-tip[1]],m=Math.hypot(...v),n=rot([0,1],TILT[i]);
+   if(m<near&&Math.abs(wrap(Math.atan2(v[1],v[0])/D-phi))<=HALF){near=m;leaf=i;now=-v[0]*n[0]-v[1]*n[1]>0?"top":"under"}});
+  dist=near;if(now!==see){see=now;root.dataset.see=see;$("#arm-see").textContent=UI[lang].see[see]}
+  leaves.forEach((g,i)=>{g.classList.toggle("on",i===leaf);g.classList.toggle("under",now==="under")});far()}
+ function far(){$("#arm-dst").textContent=see==="out"?"":UI[lang].dist.replace("{d}",Math.round(dist))}
+ function label(){$("#arm-see").textContent=UI[lang].see[see];far()}
+ function tick(t){const dt=Math.min(.05,(t-last)/1000||.016);last=t;let mv=false;
+  q=q.map((v,i)=>{const e=goal[i]-v;if(Math.abs(e)<.05)return goal[i];mv=true;const m=150*dt;return v+Math.max(-m,Math.min(m,e*(1-Math.exp(-9*dt))))});
+  draw();raf=mv&&visible?requestAnimationFrame(tick):0}
+ function go(r){goal=r.slice();if(still.matches){q=goal.slice();draw()}else if(!raf&&visible){last=performance.now();raf=requestAnimationFrame(tick)}}
+ const pose=k=>go(POSE[k].q||solve(...POSE[k].at));
+ const at=e=>{touched=true;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());go(solve(p.x,p.y))};
+ const mouse=e=>drag===null&&e.pointerType==="mouse";
+ svg.addEventListener("pointermove",e=>{if(drag===e.pointerId||mouse(e))at(e)});
+ svg.addEventListener("pointerleave",e=>{if(mouse(e))go(keep)});
+ grip.addEventListener("touchstart",e=>e.preventDefault(),{passive:false});
+ grip.addEventListener("pointerdown",e=>{drag=e.pointerId;svg.setPointerCapture(drag);root.classList.add("drag");at(e)});
+ svg.addEventListener("lostpointercapture",()=>{drag=null;keep=goal.slice();root.classList.remove("drag")});
+ root.querySelectorAll("[data-pose]").forEach(b=>b.addEventListener("click",()=>{touched=true;pose(b.dataset.pose);keep=goal.slice()}));
+ $("#arm-3d").addEventListener("click",()=>{pose3d=[0,goal[0],goal[1],0,goal[2],0];if(simHandle)simHandle.goQ(pose3d);else loadSim();
+  $("#sim-mount").scrollIntoView({behavior:still.matches?"auto":"smooth"})});
+ if("IntersectionObserver" in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)go(goal)}).observe(svg);
+ /* saludo: una sola vuelta, de abajo de la hoja hacia arriba y de regreso */
+ if(!still.matches){setTimeout(()=>{if(!touched)pose("top")},700);setTimeout(()=>{if(!touched)pose("under")},2300)}
+ draw();
+ return {label,state:()=>({q:q.slice(),goal:goal.slice(),tip:fk(q)[2],see}),solve,go}}
+
 /* PROTÓN en 3D: se carga cuando la sección se acerca a la vista */
-let simHandle=null;
+let simHandle=null,pose3d=null;
 function simPoster(){const el=$("#sim-mount");if(!el||simHandle)return;el.innerHTML=`<div class="sim-poster"><img src="proton/poster-dark.jpg" alt="PROTÓN en 3D"><p id="sim-poster-txt">${UI[lang].simLoading}</p></div>`}
 function loadSim(){const el=$("#sim-mount");if(!el||simHandle||el.dataset.loading)return;el.dataset.loading="1";
- import("./proton/sim.js").then(m=>m.mountProton(el,{glb:"proton/proton_arm.glb",poster:"proton/poster-dark.jpg",lang})).then(h=>{simHandle=h;window.__sim=h}).catch(e=>{console.error(e);const pt=$("#sim-poster-txt");if(pt)pt.textContent=lang==="es"?"No se pudo cargar el modelo 3D.":"The 3D model could not load."})}
+ import("./proton/sim.js").then(m=>m.mountProton(el,{glb:"proton/proton_arm.glb",poster:"proton/poster-dark.jpg",lang})).then(h=>{simHandle=h;window.__sim=h;if(pose3d)h.goQ(pose3d)}).catch(e=>{console.error(e);const pt=$("#sim-poster-txt");if(pt)pt.textContent=lang==="es"?"No se pudo cargar el modelo 3D.":"The 3D model could not load."})}
 $("#proton-open").addEventListener("click",e=>{e.preventDefault();if(layer!=="all"){layer="all";renderLayers();renderGrid()}const i=visible.findIndex(p=>p.id==="proton");if(i>=0)openDlg(i)});
 
-renderAll();photo();simPoster();
+arm=mountArm($("#arm"));renderAll();photo();simPoster();
 if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();loadSim()}},{rootMargin:"300px"});io.observe($("#sim-mount"))}else loadSim();
 function openFromHash(){const h=(location.hash||"").slice(1).toUpperCase();
  if(/^ALL-\d\d$/.test(h)){if(layer!=="all"){layer="all";renderLayers();renderGrid()}const i=visible.findIndex(p=>p.no===h);if(i>=0)openDlg(i)}}
 openFromHash();window.addEventListener("hashchange",openFromHash);
 
-const rvs=document.querySelectorAll(".rv"),navLinks=[...document.querySelectorAll(".nav a")];
+const navLinks=[...document.querySelectorAll(".nav a")];
 if("IntersectionObserver" in window){
- const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");ro.unobserve(e.target)}}),{rootMargin:"0px 0px -6% 0px"});
- rvs.forEach(el=>ro.observe(el));
  const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navLinks.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
  ["inicio","proton","proyectos","acerca","contacto"].forEach(id=>{const s=document.getElementById(id);if(s)so.observe(s)});
-}else rvs.forEach(el=>el.classList.add("in"));
+}
 })();
 </script>
 </body>
