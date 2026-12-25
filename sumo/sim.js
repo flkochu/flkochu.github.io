@@ -40,38 +40,38 @@ const T = {
 };
 
 const CSS = `
-.ssim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);border:1px solid var(--rule,#3B3066);background:var(--sheet,#110C22);color:var(--ink,#EEE8FF);font-family:var(--f,inherit)}
-.ssim-view{position:relative;min-width:0;height:clamp(400px,54vw,640px);border-right:1px solid var(--rule,#3B3066);overflow:hidden;touch-action:none}
+.ssim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);border:1px solid var(--rule,#3A3F42);background:var(--sheet,#1B1D1F);color:var(--ink,#ECEDEC);font-family:var(--f,inherit)}
+.ssim-view{position:relative;min-width:0;height:clamp(400px,54vw,640px);border-right:1px solid var(--rule,#3A3F42);overflow:hidden}
 .ssim-view canvas{display:block;width:100%!important;height:100%!important;cursor:grab}
 .ssim-view canvas.drag{cursor:grabbing}
-.ssim-hud{position:absolute;left:12px;right:12px;top:10px;display:flex;justify-content:space-between;gap:10px;font-size:.75rem;color:var(--ink-2,#A79CCB);pointer-events:none}
-.ssim-msg{position:absolute;inset:0;display:grid;place-items:center;font-size:.9rem;color:var(--ink-2,#A79CCB);text-align:center;padding:16px;pointer-events:none}
-.ssim-toast{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);padding:6px 12px;border:1px solid var(--magenta,#FF3B8D);background:color-mix(in srgb,var(--sheet,#110C22) 86%,transparent);color:var(--ink,#EEE8FF);font-size:.8125rem;white-space:nowrap}
+.ssim-hud{position:absolute;left:12px;right:12px;top:10px;display:flex;justify-content:space-between;gap:10px;font-size:.75rem;color:var(--ink-2,#A9AEB0);pointer-events:none}
+.ssim-msg{position:absolute;inset:0;display:grid;place-items:center;font-size:.9rem;color:var(--ink-2,#A9AEB0);text-align:center;padding:16px;pointer-events:none}
+.ssim-toast{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);padding:6px 12px;border:1px solid var(--live,#E8B23A);background:color-mix(in srgb,var(--sheet,#1B1D1F) 86%,transparent);color:var(--ink,#ECEDEC);font-size:.8125rem;white-space:nowrap}
 .ssim-panel{display:flex;flex-direction:column;min-width:0;font-size:.8125rem;max-height:clamp(400px,54vw,640px);overflow:auto}
-.ssim-sec{padding:12px 14px;border-bottom:1px solid var(--rule,#3B3066);display:grid;gap:9px}
+.ssim-sec{padding:12px 14px;border-bottom:1px solid var(--rule,#3A3F42);display:grid;gap:9px}
 .ssim-sec:last-child{border-bottom:0}
 .ssim-sec h4{margin:0;font-family:var(--f-d,inherit);font-size:.875rem;font-weight:650;letter-spacing:.01em}
 .ssim-mats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .ssim-mat{display:grid;gap:4px;min-width:0}
-.ssim-mat canvas{width:100%;height:auto;aspect-ratio:1;display:block;border:1px solid var(--rule,#3B3066);image-rendering:pixelated}
-.ssim-mat span{font-size:.7rem;color:var(--ink-2,#A79CCB);display:flex;align-items:center;gap:5px}
+.ssim-mat canvas{width:100%;height:auto;aspect-ratio:1;display:block;border:1px solid var(--rule,#3A3F42);image-rendering:pixelated}
+.ssim-mat span{font-size:.7rem;color:var(--ink-2,#A9AEB0);display:flex;align-items:center;gap:5px}
 .ssim-mat i{width:9px;height:9px;display:inline-block;flex:none}
-.ssim-legend{display:grid;gap:3px;font-size:.68rem;color:var(--ink-2,#A79CCB)}
-.ssim-legend .bar{height:7px;border:1px solid var(--rule,#3B3066)}
+.ssim-legend{display:grid;gap:3px;font-size:.68rem;color:var(--ink-2,#A9AEB0)}
+.ssim-legend .bar{height:7px;border:1px solid var(--rule,#3A3F42)}
 .ssim-legend .lb{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
 .ssim-read{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;font-variant-numeric:tabular-nums}
-.ssim-read span{color:var(--ink-2,#A79CCB)}
+.ssim-read span{color:var(--ink-2,#A9AEB0)}
 .ssim-read b{font-weight:600;text-align:right}
 .ssim-btns{display:flex;flex-wrap:wrap;gap:6px}
-.ssim button{font:inherit;font-size:.75rem;border:1px solid var(--rule,#3B3066);background:transparent;color:inherit;padding:5px 10px;cursor:pointer}
-.ssim button:hover{border-color:var(--cyan,#2DE2F0)}
-.ssim button[aria-pressed="true"]{background:var(--cyan,#2DE2F0);color:var(--sheet,#110C22);border-color:var(--cyan,#2DE2F0)}
-.ssim button.go[aria-pressed="true"]{background:var(--magenta,#FF3B8D);border-color:var(--magenta,#FF3B8D)}
-.ssim :focus-visible{outline:2px solid var(--cyan,#2DE2F0);outline-offset:2px}
+.ssim button{font:inherit;font-size:.75rem;border:1px solid var(--rule,#3A3F42);background:transparent;color:inherit;padding:5px 10px;cursor:pointer}
+.ssim button:hover{border-color:var(--live,#E8B23A)}
+.ssim button[aria-pressed="true"]{background:var(--live,#E8B23A);color:var(--sheet,#1B1D1F);border-color:var(--live,#E8B23A)}
+.ssim button.go[aria-pressed="true"]{background:var(--live,#E8B23A);border-color:var(--live,#E8B23A)}
+.ssim :focus-visible{outline:2px solid var(--live,#E8B23A);outline-offset:2px}
 .ssim-tg{display:flex;align-items:center;gap:8px;cursor:pointer}
-.ssim-tg input{accent-color:var(--cyan,#2DE2F0);margin:0}
-.ssim-small{font-size:.7rem;color:var(--ink-2,#A79CCB);line-height:1.45}
-@media (max-width:820px){.ssim{grid-template-columns:minmax(0,1fr)}.ssim-view{border-right:0;border-bottom:1px solid var(--rule,#3B3066);height:min(105vw,520px)}.ssim-panel{max-height:none}}
+.ssim-tg input{accent-color:var(--live,#E8B23A);margin:0}
+.ssim-small{font-size:.7rem;color:var(--ink-2,#A9AEB0);line-height:1.45}
+@media (max-width:820px){.ssim{grid-template-columns:minmax(0,1fr)}.ssim-view{border-right:0;border-bottom:1px solid var(--rule,#3A3F42);height:min(105vw,520px)}.ssim-panel{max-height:none}}
 `;
 
 const deg = (d) => (d * Math.PI) / 180;
@@ -243,8 +243,8 @@ export async function mountSumo(el, opts = {}) {
   msg.textContent = T[lang].loading;
 
   const C = {
-    sheet: tok(root, "--sheet", "#110C22"), rule: tok(root, "--rule", "#3B3066"), rule2: tok(root, "--rule-2", "#211941"),
-    cyan: tok(root, "--cyan", "#2DE2F0"), magenta: tok(root, "--magenta", "#FF3B8D"), yellow: tok(root, "--yellow", "#F5E642"), ink: tok(root, "--ink", "#EEE8FF"),
+    sheet: tok(root, "--sheet", "#1B1D1F"), rule: tok(root, "--rule", "#3A3F42"), rule2: tok(root, "--rule-2", "#2B2F31"),
+    cyan: tok(root, "--cyan", "#7FB3CC"), magenta: tok(root, "--magenta", "#DB6A5E"), yellow: tok(root, "--yellow", "#E8B23A"), ink: tok(root, "--ink", "#ECEDEC"),
   };
   const SENSOR_COL = { left: C.cyan, center: C.magenta, right: C.yellow };
 
@@ -263,12 +263,12 @@ export async function mountSumo(el, opts = {}) {
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.target.set(0, 0.06, 0.06); controls.enableDamping = true; controls.minDistance = 0.12; controls.maxDistance = 2.4; controls.maxPolarAngle = deg(86);
 
-  scene.add(new THREE.HemisphereLight(0xc9bcff, 0x120d22, 0.9));
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x1b1d1f, 0.9));
   const key = new THREE.DirectionalLight(0xffffff, 1.9); key.position.set(0.5, 1.2, 0.35); key.castShadow = true;
   key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -0.6, right: 0.6, top: 0.6, bottom: -0.6, near: 0.1, far: 3 }); key.shadow.bias = -0.0004;
   scene.add(key);
-  const rimA = new THREE.PointLight(new THREE.Color(C.magenta), 1.4, 0, 2); rimA.position.set(-0.55, 0.28, -0.5); scene.add(rimA);
-  const rimB = new THREE.PointLight(new THREE.Color(C.cyan), 1.2, 0, 2); rimB.position.set(0.6, 0.25, -0.55); scene.add(rimB);
+  const rimA = new THREE.PointLight(0xffe2b0, 0.8, 0, 2); rimA.position.set(-0.55, 0.28, -0.5); scene.add(rimA);
+  const rimB = new THREE.PointLight(0xdfe8ee, 1.0, 0, 2); rimB.position.set(0.6, 0.25, -0.55); scene.add(rimB);
 
   const M = materials();
   // reflejos para las piezas metálicas (sin esto el acero se ve negro)
@@ -278,7 +278,7 @@ export async function mountSumo(el, opts = {}) {
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), new THREE.MeshStandardMaterial({ color: new THREE.Color(C.sheet).lerp(new THREE.Color(C.rule2), 0.6), roughness: 1 }));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
   const grid = new THREE.GridHelper(8, 160, new THREE.Color(C.rule), new THREE.Color(C.rule2)); grid.position.y = 0.0004; scene.add(grid);
-  const glow = new THREE.Mesh(new THREE.RingGeometry(0.47, 0.476, 128), new THREE.MeshBasicMaterial({ color: new THREE.Color(C.magenta) })); glow.rotation.x = -Math.PI / 2; glow.position.y = 0.001; scene.add(glow);
+  const glow = new THREE.Mesh(new THREE.RingGeometry(0.47, 0.476, 128), new THREE.MeshBasicMaterial({ color: new THREE.Color(C.rule) })); glow.rotation.x = -Math.PI / 2; glow.position.y = 0.001; scene.add(glow);
   const dohyo = new THREE.Mesh(new THREE.CylinderGeometry(DOHYO_R, DOHYO_R, DOHYO_H, 128), M.dohyo); dohyo.position.y = DOHYO_H / 2; dohyo.receiveShadow = true; dohyo.castShadow = true; scene.add(dohyo);
   const border = new THREE.Mesh(new THREE.RingGeometry(DOHYO_R - BORDER, DOHYO_R, 128), M.white); border.rotation.x = -Math.PI / 2; border.position.y = DOHYO_H + 0.0003; border.receiveShadow = true; scene.add(border);
 
@@ -460,7 +460,7 @@ export async function mountSumo(el, opts = {}) {
         if (z.d >= RANGE) { x.fillStyle = "rgb(20,15,40)"; x.fillRect(j * cell, i * cell, cell, cell); x.fillStyle = C.rule; x.fillRect(j * cell + cell / 2 - 1, i * cell + cell / 2 - 1, 2, 2); }
         else { x.fillStyle = ramp(z.d / MAXD); x.fillRect(j * cell, i * cell, cell, cell); }
         if (z.obj) { x.strokeStyle = C.ink; x.lineWidth = 2; x.strokeRect(j * cell + 2, i * cell + 2, cell - 4, cell - 4); }
-        if (N === 4 && z.d < RANGE) { x.fillStyle = z.d / MAXD < 0.45 ? "#110C22" : C.ink; x.font = `600 ${Math.round(cell * 0.28)}px system-ui,sans-serif`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(String(Math.round(z.d * 100)), j * cell + cell / 2, i * cell + cell / 2); }
+        if (N === 4 && z.d < RANGE) { x.fillStyle = z.d / MAXD < 0.45 ? "#1B1D1F" : C.ink; x.font = `600 ${Math.round(cell * 0.28)}px system-ui,sans-serif`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(String(Math.round(z.d * 100)), j * cell + cell / 2, i * cell + cell / 2); }
       }
       x.strokeStyle = "rgba(0,0,0,.35)"; x.lineWidth = 1;
       for (let k2 = 1; k2 < N; k2++) { x.beginPath(); x.moveTo(k2 * cell, 0); x.lineTo(k2 * cell, c.height); x.moveTo(0, k2 * cell); x.lineTo(c.width, k2 * cell); x.stroke(); }

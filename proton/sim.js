@@ -67,8 +67,8 @@ const T = {
 };
 
 const CSS = `
-.psim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);border:1px solid var(--rule,#3A2E66);background:var(--sheet,#F4F7F4);color:var(--ink,#172024);font-family:inherit}
-.psim-view{position:relative;min-width:0;height:clamp(380px,52vw,620px);border-right:1px solid var(--rule,#3A2E66);overflow:hidden}
+.psim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);border:1px solid var(--rule,#3A3F42);background:var(--sheet,#F4F7F4);color:var(--ink,#172024);font-family:inherit}
+.psim-view{position:relative;min-width:0;height:clamp(380px,52vw,620px);border-right:1px solid var(--rule,#3A3F42);overflow:hidden}
 .psim-view canvas{display:block;width:100%!important;height:100%!important}
 .psim-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:opacity .4s}
 .psim-hud{position:absolute;left:12px;top:10px;right:12px;display:flex;justify-content:space-between;gap:10px;font-size:.75rem;color:var(--ink-2,#4C585E);pointer-events:none}
@@ -87,8 +87,8 @@ const CSS = `
 .psim-j input{grid-column:1 / -1;width:100%;accent-color:var(--blue,#2240C2);margin:0}
 .psim-btns{display:flex;flex-wrap:wrap;gap:5px}
 .psim button{font:inherit;font-size:.75rem;border:1px solid var(--rule,#A7B3AE);background:transparent;color:inherit;padding:4px 9px;cursor:pointer}
-.psim button:hover{border-color:var(--cyan,#2DE2F0)}
-.psim button[aria-pressed="true"]{background:var(--cyan,#2DE2F0);color:var(--sheet,#100B20);border-color:var(--cyan,#2DE2F0)}
+.psim button:hover{border-color:var(--live,#E8B23A)}
+.psim button[aria-pressed="true"]{background:var(--live,#E8B23A);color:var(--sheet,#1B1D1F);border-color:var(--live,#E8B23A)}
 .psim :focus-visible{outline:2px solid var(--blue,#2240C2);outline-offset:2px}
 .psim-pad{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,36px);gap:5px}
 .psim-pad button{padding:0;font-size:1rem;touch-action:none;user-select:none}
@@ -100,7 +100,7 @@ const CSS = `
 .psim-tg input{accent-color:var(--blue,#2240C2);margin:0}
 .psim-stats{display:grid;grid-template-columns:auto auto;gap:2px 10px;font-variant-numeric:tabular-nums}
 .psim-stats b{font-weight:620}
-@media (max-width:820px){.psim-read{font-size:.65rem;gap:1px 8px}.psim-read span:nth-of-type(n+2),.psim-read b:nth-of-type(n+2){display:none}.psim{grid-template-columns:minmax(0,1fr)}.psim-view{border-right:0;border-bottom:1px solid var(--rule,#3A2E66);height:min(110vw,520px)}.psim-panel{max-height:none}}
+@media (max-width:820px){.psim-read{font-size:.65rem;gap:1px 8px}.psim-read span:nth-of-type(n+2),.psim-read b:nth-of-type(n+2){display:none}.psim{grid-template-columns:minmax(0,1fr)}.psim-view{border-right:0;border-bottom:1px solid var(--rule,#3A3F42);height:min(110vw,520px)}.psim-panel{max-height:none}}
 `;
 
 // Carga el .glb; si el servidor no lo entrega, intenta la copia en base64 (<archivo>.glb.json)
