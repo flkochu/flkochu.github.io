@@ -45,7 +45,7 @@ const T = {
     tcp: "Cámara respecto a la base", wheels: "Ruedas", v: "v", w: "ω",
     wsNote: "Nube de 4000 configuraciones al azar dentro de ±90°. No revisa choques entre piezas.",
     reachLbl: "Alcance horizontal máx.", hLbl: "Altura de la cámara",
-    loading: "Cargando modelo…", hint: "Arrastra para girar la vista, rueda o pellizco para acercar",
+    loading: "Cargando modelo…", hint: "Arrastra para girar la vista. Haz clic y usa la rueda para acercar",
     approx: "Brazo: piezas CAD reales. Chasis: aproximado a partir de fotos.",
     err: "No se pudo cargar el modelo 3D. Revisa la conexión y recarga la página.",
   },
@@ -60,7 +60,7 @@ const T = {
     tcp: "Camera relative to base", wheels: "Wheels", v: "v", w: "ω",
     wsNote: "Cloud of 4000 random configurations within ±90°. Self-collisions are not checked.",
     reachLbl: "Max. horizontal reach", hLbl: "Camera height",
-    loading: "Loading model…", hint: "Drag to orbit, scroll or pinch to zoom",
+    loading: "Loading model…", hint: "Drag to orbit. Click, then scroll to zoom",
     approx: "Arm: real CAD parts. Chassis: approximated from photos.",
     err: "The 3D model could not load. Check your connection and reload the page.",
   },
@@ -68,7 +68,7 @@ const T = {
 
 const CSS = `
 .psim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);border:1px solid var(--rule,#3A2E66);background:var(--sheet,#F4F7F4);color:var(--ink,#172024);font-family:inherit}
-.psim-view{position:relative;min-width:0;height:clamp(380px,52vw,620px);border-right:1px solid var(--rule,#3A2E66);overflow:hidden;touch-action:none}
+.psim-view{position:relative;min-width:0;height:clamp(380px,52vw,620px);border-right:1px solid var(--rule,#3A2E66);overflow:hidden}
 .psim-view canvas{display:block;width:100%!important;height:100%!important}
 .psim-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:opacity .4s}
 .psim-hud{position:absolute;left:12px;top:10px;right:12px;display:flex;justify-content:space-between;gap:10px;font-size:.75rem;color:var(--ink-2,#4C585E);pointer-events:none}
@@ -149,6 +149,9 @@ export async function mountProton(el, opts = {}) {
   controls.target.set(0, 0.36, 0); controls.enableDamping = true; controls.dampingFactor = 0.08;
   controls.minDistance = 0.45; controls.maxDistance = 4.5; controls.maxPolarAngle = Math.PI * 0.495;
   controls.update();
+  // The page keeps its scroll: vertical swipes pass through, and the wheel zooms only after a click on the view
+  renderer.domElement.style.touchAction = "pan-y"; controls.enableZoom = false;
+  view.addEventListener("pointerdown", () => { controls.enableZoom = true; }); view.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") controls.enableZoom = false; });
 
   scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f94, 1.15));
   const sun = new THREE.DirectionalLight(0xffffff, 2.1);
@@ -419,6 +422,7 @@ export async function mountProton(el, opts = {}) {
   return {
     setLang(l) { lang = l === "en" ? "en" : "es"; buildPanel(); },
     setPose, setQ(arr) { arr.forEach((v, i) => { q[i] = qTarget[i] = Math.max(-LIMIT, Math.min(LIMIT, v)); }); applyQ(q); },
+    goQ(arr) { stopDemo(); arr.forEach((v, i) => { qTarget[i] = Math.max(-LIMIT, Math.min(LIMIT, v)); }); },
     tcpLocal() { robot.updateMatrixWorld(true); inv.copy(armRoot.matrixWorld).invert(); tcp.getWorldPosition(tmp); return tmp.clone().applyMatrix4(inv).toArray(); },
     workspace() { if (!cloud) buildWorkspace(); return wsStats; },
     view(pos, target) { camera.position.set(...pos); controls.target.set(...target); controls.update(); },

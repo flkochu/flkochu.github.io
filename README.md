@@ -4,7 +4,9 @@ Portafolio de **Adán López Lozano**, estudiante de Ingeniería Mecatrónica y 
 
 **Sitio:** https://flkochu.github.io/
 
-La página es un plano de ingeniería trazado en neón: cada proyecto tiene su número (`ALL-01` a `ALL-12`), los filtros son capas con su tipo de línea y su color como en CAD, y abajo está el cajetín. Tiene versión en español y en inglés.
+Al inicio está PROTÓN de perfil: el brazo sigue el cursor (o se arrastra la cámara en el celular) con cinemática inversa, los límites reales de ±90° y las medidas de `proton/sim.js`. "Ver esta pose en 3D" manda esos ángulos al simulador.
+
+La página es un plano de ingeniería en tonos mate; el neón solo marca lo que está activo. Cada proyecto tiene su número (`ALL-01` a `ALL-12`), los filtros son capas con su tipo de línea y su color como en CAD, y abajo está el cajetín. Tiene versión en español y en inglés.
 
 ## Estructura
 
@@ -38,6 +40,7 @@ Todo lo que cambia seguido está al principio del `<script>` de `index.html`:
 | Textos de la página en ES/EN | objeto `UI` |
 | Proyectos | arreglo `P`: cada uno tiene `es` y `en` con título, resumen, mi parte, estado, contexto, qué hice y siguiente |
 | Dibujo de cada proyecto | objeto `DRAW` |
+| Brazo del inicio | función `mountArm`: poses en `POSE`, hojas en `LEAF`. Los contornos `cad-*` del `<defs>` salen de `proton/proton_arm.glb` en vista lateral |
 | Colores | variables al inicio del `<style>`; cada capa de `LAYERS` tiene su color y cada proyecto usa el de su primera capa |
 
 Para enlazar un proyecto directo: `https://flkochu.github.io/#ALL-04` abre la ficha de Atlas.
