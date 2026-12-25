@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#07050F">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Adán López Lozano, robótica y mecatrónica">
-<meta property="og:description" content="Robots, ROS 2, sistemas embebidos y diseño mecánico. First Prize en la Huawei ICT Competition 2025–2026 con PROTÓN.">
+<meta property="og:description" content="Robots, ROS 2, sistemas embebidos y diseño mecánico. First Prize en la Huawei ICT Competition 2025–2026 y Global Award de Intel 2026 con Plague Bot VR.">
 <meta property="og:url" content="https://flkochu.github.io/">
 <meta property="og:image" content="https://flkochu.github.io/proton/poster-dark.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -578,11 +578,11 @@ const UI = {
  es:{
   navProjects:"Proyectos", navAbout:"Acerca", navContact:"Contacto", brandSub:"Mecatrónica, Ibero",
   heroH:"Diseño y construyo robots, del chasis al nodo de ROS 2.",
-  heroP:"Soy Adán López Lozano, estudiante de Ingeniería Mecatrónica y Sistemas Ciberfísicos en la Universidad Iberoamericana, becario de investigación y miembro del club de robótica. Con mi equipo ganamos el [First Prize de la Huawei ICT Competition 2025–2026] y una [competencia de Intel] con PROTÓN (Plague Bot). Busco prácticas en robótica en la Ciudad de México.",
+  heroP:"Soy Adán López Lozano, estudiante de Ingeniería Mecatrónica y Sistemas Ciberfísicos en la Universidad Iberoamericana, becario de investigación y miembro del club de robótica. Con mi equipo ganamos el [First Prize de la Huawei ICT Competition 2025–2026] y el [Global Award de Intel AI Global Impact Festival 2026] con Plague Bot VR, el robot que integra mi brazo PROTÓN. Busco prácticas en robótica en la Ciudad de México.",
   poseUnder:"Mirar el envés", poseTop:"Mirar por arriba", poseFold:"Plegar", pose3d:"Ver esta pose en 3D",
   armCap:"Mueve la cámara de PROTÓN: el brazo la sigue y trata de apuntar a una hoja. De perfil, el envés solo lo alcanza en las hojas altas. Dibujo a escala, con el contorno de las piezas CAD y los límites reales de ±90°. El chasis es aproximado.",
   see:{under:"Ve el envés",top:"Ve por arriba",out:"Sin hoja a la vista"}, dist:"Hoja a {d} mm",
-  protonH:"PROTÓN en 3D", protonP:"El robot con el que ganamos en la Huawei ICT Competition y en una competencia de Intel. El brazo usa las piezas CAD reales y el chasis está aproximado a partir de fotos: mueve las articulaciones, prueba las poses o maneja el robot.",
+  protonH:"PROTÓN en 3D", protonP:"PROTÓN es el prototipo del brazo de 6 GDL que se integró en Plague Bot VR, el robot con el que ganamos en Huawei ICT Competition e Intel AI Global Impact Festival. El brazo usa las piezas CAD reales y el chasis está aproximado a partir de fotos: mueve las articulaciones, prueba las poses o maneja el robot.",
   vidCap:"Prueba en un invernadero de jitomate", photoCap:"PROTÓN armado", roleH:"Mi parte en el equipo", protonOpen:"Ver la ficha completa", protonFull:"Simulación en pantalla completa",
   protonRole:["Toda la electrónica: tres ESP32, drivers BTS7960 con encoders, IMU y PCA9685 para los servos.","El chasis y su control de movimiento, con PID por rueda, anti-windup y corte si un motor se bloquea.","El control del brazo de 6 GDL por MQTT y su integración con ROS 2 Jazzy y MoveIt2.","El paper aceptado y presentado en COMRob."],
   simLoading:"Cargando el modelo 3D…", sim:"Ver en 3D", full:"Pantalla completa", rev2:"Huawei ICT, PROTÓN en 3D y tres proyectos", rev3:"Atlas con gemelo 3D; fuera cuatro proyectos", rev4:"Paleta neón y mini sumo en 3D",
@@ -593,13 +593,13 @@ const UI = {
   mine:"Mi parte", ctx:"Contexto", did:"Qué hice", next:"Siguiente", stack:"Herramientas", links:"Enlaces",
   layersF:"Capas", statusF:"Estado", yearF:"Año",
   doc:"Documentación completa", site:"Abrir la guía", repo:"Repositorio", ref:"Diseño base",
-  refProf:"Repo de referencia del profesor", repoArm:"Brazo: URDF y simulación", atlasDoc:"Documentación con gemelo 3D", sumo3d:"Modelo 3D y sensores", open3d:"Abrir en 3D",
+  refProf:"Repo de referencia del profesor", repoArm:"Brazo: URDF y simulación", intel:"Premio de Intel", atlasDoc:"Documentación con gemelo 3D", sumo3d:"Modelo 3D y sensores", open3d:"Abrir en 3D",
   close:"Cerrar", prev:"Anterior", nextP:"Siguiente",
   aboutH:"Acerca de mí", toolsH:"Herramientas", figCap:"Adán López Lozano, Ciudad de México",
   about:[
    "Estudio Ingeniería Mecatrónica y Sistemas Ciberfísicos en la Ibero, en la Ciudad de México. Soy becario de investigación con el Prof. Huber Girón, miembro del club de robótica y compito en torneos de robótica.",
    "Me gusta llevar un robot completo: del cálculo y el CAD a la electrónica, el firmware y ROS 2. Cuando aprendo algo para una materia, lo convierto en una guía para mis compañeros.",
-   "Con PROTÓN ganamos el First Prize de la Huawei ICT Competition 2025–2026 y una competencia de Intel; ahí me tocó la electrónica, el chasis y el control del robot. El paper ya se presentó en COMRob. Ahora sigo con el control de Atlas y llevo un perro cuadrúpedo a ROS 2 Jazzy."
+   "Con Plague Bot VR, que integra mi brazo PROTÓN, ganamos el First Prize de la Huawei ICT Competition 2025–2026 y un Global Award de Intel AI Global Impact Festival 2026; ahí me tocó la electrónica, el chasis y el control del robot. El paper ya se presentó en COMRob. Ahora sigo con el control de Atlas y llevo un perro cuadrúpedo a ROS 2 Jazzy."
   ],
   tools:[["Robótica","ROS 2 Jazzy, MoveIt2, micro-ROS, slam_toolbox, RViz, Gazebo"],["Embebidos","ESP32, ESP-IDF, FreeRTOS, Teensy 4.1, Arduino, MicroPython, MQTT"],["Visión e IA","OpenCV, ArUco, YOLO, MediaPipe, scikit-learn"],["Diseño mecánico","Fusion 360, impresión 3D, MATLAB"],["Programación","Python, C/C++, JavaScript, SQL, LaTeX"]],
   contactH:"Contacto",
@@ -612,11 +612,11 @@ const UI = {
  en:{
   navProjects:"Projects", navAbout:"About", navContact:"Contact", brandSub:"Mechatronics, Ibero",
   heroH:"I design and build robots, from the chassis to the ROS 2 node.",
-  heroP:"I’m Adán López Lozano, a Mechatronics and Cyber-Physical Systems Engineering student at Universidad Iberoamericana, a research assistant and a member of the robotics club. My team and I won [First Prize at the Huawei ICT Competition 2025–2026] and an [Intel competition] with PROTÓN (Plague Bot). I’m looking for a robotics internship in Mexico City.",
+  heroP:"I’m Adán López Lozano, a Mechatronics and Cyber-Physical Systems Engineering student at Universidad Iberoamericana, a research assistant and a member of the robotics club. My team and I won [First Prize at the Huawei ICT Competition 2025–2026] and a [Global Award at the Intel AI Global Impact Festival 2026] with Plague Bot VR, the robot that integrates my PROTÓN arm. I’m looking for a robotics internship in Mexico City.",
   poseUnder:"Look underneath", poseTop:"Look from above", poseFold:"Fold", pose3d:"See this pose in 3D",
   armCap:"Move PROTÓN’s camera: the arm follows and tries to keep it aimed at a leaf. In side view, it can only reach the underside of the high leaves. Drawn to scale, with the outline of the CAD parts and the real ±90° limits. The chassis is approximate.",
   see:{under:"Sees underside",top:"Sees top side",out:"No leaf in view"}, dist:"Leaf at {d} mm",
-  protonH:"PROTÓN in 3D", protonP:"The robot that won at the Huawei ICT Competition and at an Intel competition. The arm uses the real CAD parts and the chassis is approximated from photos: move the joints, try the poses or drive the robot.",
+  protonH:"PROTÓN in 3D", protonP:"PROTÓN is the 6-DOF arm prototype integrated into Plague Bot VR, the robot that won at the Huawei ICT Competition and the Intel AI Global Impact Festival. The arm uses the real CAD parts and the chassis is approximated from photos: move the joints, try the poses or drive the robot.",
   vidCap:"Test run in a tomato greenhouse", photoCap:"PROTÓN assembled", roleH:"My part on the team", protonOpen:"See the full sheet", protonFull:"Full-screen simulation",
   protonRole:["All the electronics: three ESP32 boards, BTS7960 drivers with encoders, an IMU and a PCA9685 for the servos.","The chassis and its motion control, with per-wheel PID, anti-windup and a cutoff if a motor stalls.","Control of the 6-DOF arm over MQTT and its integration with ROS 2 Jazzy and MoveIt2.","The paper accepted and presented at COMRob."],
   simLoading:"Loading the 3D model…", sim:"See in 3D", full:"Full screen", rev2:"Huawei ICT, PROTÓN in 3D and three projects", rev3:"Atlas with 3D twin; four projects removed", rev4:"Neon palette and mini sumo in 3D",
@@ -627,13 +627,13 @@ const UI = {
   mine:"My part", ctx:"Context", did:"What I did", next:"Next", stack:"Tools", links:"Links",
   layersF:"Layers", statusF:"Status", yearF:"Year",
   doc:"Full documentation", site:"Open the guide", repo:"Repository", ref:"Base design",
-  refProf:"Professor’s reference repo", repoArm:"Arm: URDF and simulation", atlasDoc:"Documentation with 3D twin", sumo3d:"3D model and sensors", open3d:"Open in 3D",
+  refProf:"Professor’s reference repo", repoArm:"Arm: URDF and simulation", intel:"Intel award", atlasDoc:"Documentation with 3D twin", sumo3d:"3D model and sensors", open3d:"Open in 3D",
   close:"Close", prev:"Previous", nextP:"Next",
   aboutH:"About me", toolsH:"Tools", figCap:"Adán López Lozano, Mexico City",
   about:[
    "I study Mechatronics and Cyber-Physical Systems Engineering at Ibero in Mexico City. I’m a research assistant with Prof. Huber Girón, a member of the robotics club, and I compete in robotics tournaments.",
    "I like taking a robot all the way: from the math and the CAD to the electronics, the firmware and ROS 2. When I learn something for a course, I turn it into a guide for my classmates.",
-   "With PROTÓN my team won First Prize at the Huawei ICT Competition 2025–2026 and an Intel competition; my part was the electronics, the chassis and the robot’s control. The paper has now been presented at COMRob. I’m currently continuing Atlas’s control and bringing a quadruped to ROS 2 Jazzy."
+   "With Plague Bot VR, which integrates my PROTÓN arm, my team won First Prize at the Huawei ICT Competition 2025–2026 and a Global Award at the Intel AI Global Impact Festival 2026; my part was the electronics, the chassis and the robot’s control. The paper has now been presented at COMRob. I’m currently continuing Atlas’s control and bringing a quadruped to ROS 2 Jazzy."
   ],
   tools:[["Robotics","ROS 2 Jazzy, MoveIt2, micro-ROS, slam_toolbox, RViz, Gazebo"],["Embedded","ESP32, ESP-IDF, FreeRTOS, Teensy 4.1, Arduino, MicroPython, MQTT"],["Vision and AI","OpenCV, ArUco, YOLO, MediaPipe, scikit-learn"],["Mechanical design","Fusion 360, 3D printing, MATLAB"],["Programming","Python, C/C++, JavaScript, SQL, LaTeX"]],
   contactH:"Contact",
@@ -658,14 +658,14 @@ const LAYERS = [
 
 const P = [
 {id:"proton",feat:true,layers:["comp","hw","sw","ros"],st:"ok",year:"2026",draw:"proton",doc:"proton-brazo-ros2.md",
- links:[{k:"sim",u:"#proton"},{k:"full",u:"proton/index.html"},{k:"repoArm",u:"https://github.com/flkochu/proton-brazo-6gdl"}],
+ links:[{k:"intel",u:"https://www.intel.com/content/www/us/en/corporate/artificial-intelligence/impact-festival.html"},{k:"sim",u:"#proton"},{k:"full",u:"proton/index.html"},{k:"repoArm",u:"https://github.com/flkochu/proton-brazo-6gdl"}],
  media:[{type:"video",src:"media/proton-invernadero.mp4",poster:"media/proton-invernadero.jpg"},{type:"img",src:"media/proton-foto.jpg"}],
- es:{t:"PROTÓN · Plague Bot VR",s:"Robot para monitorear invernaderos con visión por IA y un brazo de 6 GDL. Con mi equipo ganamos el First Prize de la Huawei ICT Competition 2025–2026 y una competencia de Intel.",mine:"Electrónica, chasis y control del robot",status:"First Prize, Huawei ICT",
-  ctx:"PROTÓN recorre los pasillos del invernadero, detecta plagas y madurez con YOLOv8 y deja revisar las hojas con un brazo de 6 GDL desde realidad mixta. Es un proyecto de equipo; aquí va mi parte. Con él ganamos el First Prize de la Huawei ICT Competition 2025–2026 y una competencia de Intel.",
+ es:{t:"PROTÓN · Plague Bot VR",s:"Robot para monitorear invernaderos con visión por IA y un brazo de 6 GDL. Con mi equipo ganamos el First Prize de la Huawei ICT Competition 2025–2026 y un Global Award de Intel AI Global Impact Festival 2026.",mine:"Electrónica, chasis y control del robot",status:"First Prize, Huawei ICT",
+  ctx:"Plague Bot VR recorre los pasillos del invernadero, detecta plagas y madurez con YOLOv8 y deja revisar las hojas con PROTÓN, su brazo de 6 GDL, desde realidad mixta. Es un proyecto de equipo; aquí va mi parte. Con él ganamos el First Prize de la Huawei ICT Competition 2025–2026 y un Global Award de Intel AI Global Impact Festival 2026.",
   did:["Toda la electrónica: tres ESP32 (Maestro, Esclava y Brazo), drivers BTS7960 con encoders, IMU MPU6050 y PCA9685 para los servos.","Chasis de perfil de aluminio con cuatro motorreductores y su control: PID por rueda con anti-windup y corte de PWM si un motor se bloquea.","Control del brazo: seis servos de 180° con límites de ±90°, comandos por WiFi y MQTT y estado a 10 Hz.","Puente de ROS 2 Jazzy a serial; la cadena /cmd_vel → nodo → ESP32 funciona.","MoveIt2 y RViz para el brazo, y una interfaz web con ángulo objetivo contra real."],
   next:["Probar con MoveIt2 el URDF nuevo del brazo, que ya trae colisiones."]},
- en:{t:"PROTÓN · Plague Bot VR",s:"A greenhouse-monitoring robot with AI vision and a 6-DOF arm. My team and I won First Prize at the Huawei ICT Competition 2025–2026 and an Intel competition.",mine:"Electronics, chassis and robot control",status:"First Prize, Huawei ICT",
-  ctx:"PROTÓN drives down greenhouse aisles, detects pests and ripeness with YOLOv8, and lets an operator inspect leaves with a 6-DOF arm from mixed reality. It’s a team project; this covers my part. It won First Prize at the Huawei ICT Competition 2025–2026 and an Intel competition.",
+ en:{t:"PROTÓN · Plague Bot VR",s:"A greenhouse-monitoring robot with AI vision and a 6-DOF arm. My team and I won First Prize at the Huawei ICT Competition 2025–2026 and a Global Award at the Intel AI Global Impact Festival 2026.",mine:"Electronics, chassis and robot control",status:"First Prize, Huawei ICT",
+  ctx:"Plague Bot VR drives down greenhouse aisles, detects pests and ripeness with YOLOv8, and lets an operator inspect leaves with PROTÓN, its 6-DOF arm, from mixed reality. It’s a team project; this covers my part. It won First Prize at the Huawei ICT Competition 2025–2026 and a Global Award at the Intel AI Global Impact Festival 2026.",
   did:["All the electronics: three ESP32 boards (Maestro, Esclava and Brazo), BTS7960 drivers with encoders, an MPU6050 IMU and a PCA9685 for the servos.","Aluminum-extrusion chassis with four gearmotors and its control: per-wheel PID with anti-windup and a PWM cutoff if a motor stalls.","Arm control: six 180° servos limited to ±90°, commands over WiFi and MQTT, and state at 10 Hz.","ROS 2 Jazzy to serial bridge; the /cmd_vel → node → ESP32 chain works.","MoveIt2 and RViz for the arm, plus a web interface showing target vs. actual angle."],
   next:["Test the new arm URDF, which now includes collision meshes, in MoveIt2."]},
  stack:["ESP32","BTS7960","PCA9685","MPU6050","MQTT","ROS 2 Jazzy","MoveIt2","Python"]},
@@ -688,7 +688,7 @@ const P = [
   did:["Person detection with Ultralytics YOLO (person class).","Hand detection with MediaPipe Hands.","Sends the wave command over USB serial to the ESP32 when a person appears."]},
  stack:["Python","YOLO","MediaPipe","OpenCV","ESP32-C3","MicroPython"]},
 
-{id:"atlas",feat:true,layers:["lab","sw"],st:"ok",year:"2026",draw:"atlas",doc:"atlas-agv.md",links:[{k:"atlasDoc",u:"atlas/index.html"},{k:"refProf",u:"https://github.com/HuberGiron/Robot-uniciclo-Ibero-2"}],
+{id:"atlas",feat:true,layers:["lab","sw"],st:"ok",year:"2026",draw:"atlas",doc:"atlas-agv.md",links:[{k:"atlasDoc",u:"https://flkochu.github.io/Documentacion_Atlas/"},{k:"refProf",u:"https://github.com/HuberGiron/Robot-uniciclo-Ibero-2"}],
  es:{t:"Atlas: guiado autónomo multi-robot",s:"Plataforma omnidireccional de cuatro ruedas mecanum que ya se maneja desde realidad mixta. Documentación con gemelo 3D.",mine:"Visión ArUco, cinemática de Atlas y control de navegación",status:"Funcionando",
   ctx:"Proyecto de becario con el Prof. Huber Girón: visión, control en lazo cerrado y realidad mixta para guiar a Apolo, Odiseo y Atlas en el laboratorio. Atlas es el único holonómico: dos módulos de tracción con transmisión por cadena y cardanes, suspensión independiente y cuatro tarjetas de potencia IBERO. El código es del equipo y es privado; aquí documento mi parte.",
   did:["Detección del marcador ArUco con suavizado de pose y corrección del salto de ángulo, compatible con las dos APIs de OpenCV.","Cinemática inversa y directa de Atlas, junto con Sebas, con el orden de ruedas y la polaridad medidos en el robot.","Análisis de la configuración O de las ruedas: conserva cerca del 24 % del par de giro de una X, por eso la orientación se cierra con una medición externa.","Escalado uniforme del vector de las cuatro ruedas para que el robot no se congele cerca del destino.","Bloque de control de navegación: ley proporcional holonómica y lazo cerrado cámara → visión → control → MQTT con modo de prueba en seco.","Publicación de la pose a 15 Hz para la realidad mixta, y homografía con DLT normalizada para pasarla a metros (falta integrarla).","Documentación del robot con un gemelo cinemático en 3D."],

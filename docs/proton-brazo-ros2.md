@@ -1,11 +1,11 @@
 # PROTÓN · Plague Bot VR
 
-> Robot móvil para monitorear invernaderos con visión por IA, un brazo de 6 GDL y teleoperación en realidad mixta. Con mi equipo ganamos el **First Prize de la Huawei ICT Competition 2025–2026** y una **competencia de Intel**.
+> Robot móvil para monitorear invernaderos con visión por IA, un brazo de 6 GDL y teleoperación en realidad mixta. Con mi equipo ganamos el **First Prize de la Huawei ICT Competition 2025–2026** y un **Global Award** en el [Intel AI Global Impact Festival 2026](https://www.intel.com/content/www/us/en/corporate/artificial-intelligence/impact-festival.html), categoría AI Changemakers (18 años o más). PROTÓN es el prototipo del brazo que se integró en Plague Bot VR.
 
 | | |
 |---|---|
 | **Proyecto** | PROTÓN / Plague Bot VR, robot de monitoreo agrícola |
-| **Logros** | First Prize, Huawei ICT Competition 2025–2026; competencia de Intel, ganada |
+| **Logros** | First Prize, Huawei ICT Competition 2025–2026; Global Award, Intel AI Global Impact Festival 2026 |
 | **Mi rol** | Electrónica, chasis y control del robot; control del brazo e integración con ROS 2 |
 | **Tipo** | Hardware · Software · ROS 2 · Competencia |
 | **Año** | 2026 |
@@ -15,7 +15,7 @@
 
 ## Contexto
 
-PROTÓN recorre los pasillos del invernadero, detecta plagas y madurez del fruto con YOLOv8 y deja revisar las hojas, incluido el envés, con un brazo de 6 GDL manejado desde realidad mixta. El proyecto es de equipo; **esta página documenta mi parte**.
+Plague Bot VR recorre los pasillos del invernadero, detecta plagas y madurez del fruto con YOLOv8 y deja revisar las hojas, incluido el envés, con un brazo de 6 GDL manejado desde realidad mixta. El proyecto es de equipo; **esta página documenta mi parte**.
 
 El robot usa tres ESP32: *Maestro* (chasis), *Esclava* y *Brazo*.
 
