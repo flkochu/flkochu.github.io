@@ -1,11 +1,11 @@
 # PROTÓN · Plague Bot VR
 
-> Robot móvil para monitorear invernaderos con visión por IA, un brazo de 6 GDL y teleoperación en realidad mixta. Con mi equipo ganamos el **First Prize de la Huawei ICT Competition 2025–2026**.
+> Robot móvil para monitorear invernaderos con visión por IA, un brazo de 6 GDL y teleoperación en realidad mixta. Con mi equipo ganamos el **First Prize de la Huawei ICT Competition 2025–2026** y una **competencia de Intel**.
 
 | | |
 |---|---|
 | **Proyecto** | PROTÓN / Plague Bot VR, robot de monitoreo agrícola |
-| **Logro** | First Prize, Huawei ICT Competition 2025–2026 |
+| **Logros** | First Prize, Huawei ICT Competition 2025–2026; competencia de Intel, ganada |
 | **Mi rol** | Electrónica, chasis y control del robot; control del brazo e integración con ROS 2 |
 | **Tipo** | Hardware · Software · ROS 2 · Competencia |
 | **Año** | 2026 |
@@ -48,7 +48,7 @@ El robot usa tres ESP32: *Maestro* (chasis), *Esclava* y *Brazo*.
 - MoveIt2 y RViz con un controlador que publica `/joint_states` hacia el hardware real.
 
 ### Paper
-- Artículo aceptado en COMRob. Ver [Paper de Plague Bot VR](paper-comrob.md).
+- Artículo aceptado y presentado en COMRob. Ver [Paper de Plague Bot VR](paper-comrob.md).
 
 ## Modelo virtual y URDF
 
@@ -77,7 +77,6 @@ flowchart LR
 
 ## Siguientes pasos
 
-- [ ] Presentar el paper en COMRob.
 - [ ] Probar en MoveIt2 el URDF nuevo, con colisiones.
 - [ ] Hacer configurable el puerto serial (hoy está fijo en `/dev/ttyUSB0`).
 - [ ] Reintegrar el control por MQTT del brazo con la pila de ROS 2.

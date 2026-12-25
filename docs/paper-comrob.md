@@ -1,12 +1,12 @@
 # Paper de Plague Bot VR · COMRob
 
-> Artículo sobre la plataforma Plague Bot VR (PROTÓN), **aceptado** en el Congreso Mexicano de Robótica (COMRob).
+> Artículo sobre la plataforma Plague Bot VR (PROTÓN), **aceptado y presentado** en el Congreso Mexicano de Robótica (COMRob).
 
 | | |
 |---|---|
 | **Tipo** | Paper de conferencia |
 | **Mi rol** | Redacción y preparación del paper |
-| **Estado** | Aceptado · por presentar |
+| **Estado** | Aceptado y presentado |
 | **Año** | 2026 |
 | **Herramientas** | LaTeX, formato IEEE |
 
